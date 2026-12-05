@@ -8,8 +8,8 @@ link: "https://drive.google.com/file/d/16jHLu6l1Co2bM_nX632zOL2BOoN1BiOI/view?us
 onsite: false
 featured: true
 image: "/assets/images/ohtheyellow.jpg"
-image_w: 882
-image_h: 1420
+image_w: 1080
+image_h: 831
 image_no_crop: true
 image_alt: "어두운 무대, 사다리 위에 올라선 사람과 그 아래 트렌치코트와 모자 차림으로 양팔을 벌린 사람이 함께 비춰진다."
 caption: "성북동비둘기 〈오더옐로우 Oh THe yELLOw〉, 2026. ⓒ박효경."
