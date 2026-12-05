@@ -32,7 +32,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
   {%- set fhref = featured.url if featured.data.hasPage else featured.data.link %}
   <section class="featured split" data-cat="{{ featured.data.category }}">
     <div class="split-side"><h2 class="kicker">Featured</h2></div>
-    <a class="featured-card{% if not featured.data.image %} no-image{% endif %}" href="{{ fhref }}"{% if not featured.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
+    <a class="featured-card{% if not featured.data.image %} no-image{% endif %}{% if featured.data.image_no_crop %} no-crop{% endif %}" href="{{ fhref }}"{% if not featured.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
       {%- if featured.data.image %}
       <img src="{{ featured.data.image }}" alt="{{ featured.data.image_alt or '' }}" loading="lazy"{% if featured.data.image_focus %} style="object-position:{{ featured.data.image_focus }}"{% endif %}>
       {%- endif %}
