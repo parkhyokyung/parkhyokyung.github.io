@@ -6,7 +6,6 @@ date: 2026-12-04
 work: "성북동비둘기 〈오더옐로우 Oh THe yELLOw〉"
 link: "https://drive.google.com/file/d/16jHLu6l1Co2bM_nX632zOL2BOoN1BiOI/view?usp=drivesdk"
 onsite: false
-featured: true
 image: "/assets/images/ohtheyellow.jpg"
 image_w: 1075
 image_h: 683
