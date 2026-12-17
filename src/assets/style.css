@@ -10,8 +10,8 @@
   --band:var(--tile); --yellow:var(--ink); --on-yellow:var(--paper);
   --gut:clamp(16px,1.8vw,28px);
   --sans:"Outfit","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --kr:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --book:"Noto Serif KR","AppleMyungjo","Batang",var(--kr);
+  --kr:var(--sans);
+  --book:var(--sans);
   --measure:700px;
 }
 @media (prefers-color-scheme: dark){
@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
 ::selection{background:var(--ink);color:var(--paper)}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
 ul{padding:0;list-style:none}
-em,i,cite{font-family:"Crimson Text",var(--kr);font-style:italic;font-size:1.06em}
+em,i,cite{font-family:inherit;font-style:italic;font-size:1em}
 
 .wrap-wide{max-width:1800px;margin-inline:auto;padding-inline:var(--gut)}
 .wrap{max-width:calc(40rem + 48px);margin-inline:auto;padding-inline:24px}
@@ -263,3 +263,21 @@ body.home{height:100dvh;overflow:hidden}
 .cv .support{grid-column:2/-1;font-size:13px;color:var(--ink-3)}
 @media (max-width:860px){.cv .numbered li > div{grid-template-columns:minmax(0,1fr)}.cv .rows,.cv .support{grid-column:1}}
 @media (max-width:760px){.page-head{flex-wrap:wrap;align-items:flex-start}.select-box{width:100%}.select{justify-content:space-between}.select select{flex:1}}
+
+/* 모든 페이지에 같은 글꼴, 같은 라벨, 같은 사진 틀 */
+.cv-lede,.cv .dek,.cv .rows dd,.cv .support{font-family:var(--sans)}
+.cv-lede{max-width:44em;font-size:14px;line-height:1.95;letter-spacing:.01em;color:var(--ink-2)}
+.cv .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.cv-head .kicker{font-size:11px;font-weight:400;color:var(--ink-3)}
+.cv .numbered h3,.cv .dek,.cv .rows dd{font-size:13px;line-height:1.75;letter-spacing:.02em;font-weight:400}
+.cv .meta,.cv .rows dt{font-size:13px;letter-spacing:.02em}
+.cv .numbered li{padding-block:5px}
+.cv .band{border-top:0;padding-block:0 clamp(30px,4vw,52px)}
+.cv .band-side{margin-bottom:14px}
+.cv .sec-lede{font-size:13px}
+.cover{margin:0 0 clamp(36px,5vw,64px)}
+.cover img{width:100%;height:auto;max-height:80vh;aspect-ratio:16/9;object-fit:contain;background:var(--screen)}
+.cover figcaption{font-size:12px}
+.prose{font-size:16px;line-height:1.95;letter-spacing:-.005em}
+.prose h2{font-size:18px;font-weight:600;letter-spacing:0}
+.pager a,.d-meta,.d-desc,.artinfo{letter-spacing:.02em}
