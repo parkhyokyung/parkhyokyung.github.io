@@ -541,3 +541,4 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 }
 .page-head{margin-bottom:60px}
 @media (min-width:861px){.about-portrait,.about-bio,.about-contact{grid-row:1}.about-portrait{width:163px;max-width:163px}}
+.uc{text-transform:uppercase}
