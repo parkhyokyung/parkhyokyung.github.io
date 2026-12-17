@@ -353,3 +353,4 @@ a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;
   .cv .dek,.cv .support{color:var(--ink-2)}
 }
 @media (max-width:760px){.cv .meta{font-size:11.5px;letter-spacing:0}.cv .numbered li > div{grid-template-columns:7.5rem minmax(0,1fr)}}
+.cv em,.cv i{font-style:italic}
