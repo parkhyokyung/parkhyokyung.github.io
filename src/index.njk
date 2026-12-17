@@ -1,145 +1,24 @@
 ---
 layout: base.njk
 permalink: /
+bodyClass: home
 ---
-<main>
-  <section class="opening wrap-wide">
-    <img class="mark" src="/assets/images/cat-round.png" width="600" height="600" alt="박효경이 자기 표식으로 쓰는 흰 고양이 그림">
-    <h1>극장 다니는 사람.<br>좋은 글은 좋은 사람이 쓸 수 있다고 믿는다.</h1>
-    <p class="opening-bio"><span>갓 성인이 된 무렵 처음 본 공연에 사로잡혀 무작정 현장에 뛰어들었다.</span><span>대학원에서 공연예술학을 공부하며 예술과 세계를 함께 읽는 법을 익혔다.</span><span>현장에 발을 딛은 분석의 언어로 관객을 향한 글을 쓴다.</span><span>타협하지 않는 예술과 예술가, 낮에도 꿈꾸는 이들을 지지한다.</span></p>
+<main class="home-main">
+  <section class="statement wrap-wide" aria-label="소개">
+    <h1><b>박효경</b>은 극장에 다니는 사람이다. 공연에 관해 쓰고, 극단의 상주 드라마터그로 일하고, 공연예술을 연구한다.</h1>
   </section>
 
-  <section class="band wrap-wide tint" id="writing">
-    <div class="band-side">
-      <h2 class="kicker">Latest writing</h2>
-    </div>
-    <ul class="numbered plain">
-{%- for item in collections.writing | onlyCategories(["criticism","programme"]) | head(5) %}
-      <li>
-        <div>
-          <p class="meta"><time datetime="{{ item.date | iso }}">{{ item.date | dot }}</time><span>{{ item.data.category | catLabel }}</span></p>
-          <h3>{% if item.data.hasPage %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% elif item.data.link %}<a href="{{ item.data.link }}" target="_blank" rel="noopener">{{ item.data.title }}<span class="ext" aria-label="외부 링크"> ↗</span></a>{% else %}{{ item.data.title }}{% endif %}</h3>
-          {%- if item.data.work %}<p class="dek">{{ item.data.work }}</p>{% endif %}
-        </div>
-      </li>
+  <section class="strip" aria-label="사진">
+    <div class="strip-track">
+{%- set pics = collections.writing | hasImage -%}
+{%- for round in [1, 2] %}
+{%- for item in pics %}
+{%- set href = item.url if item.data.hasPage else item.data.link %}
+      <a class="strip-item" href="{{ href or '/writing/' }}"{% if not item.data.hasPage and item.data.link %} target="_blank" rel="noopener"{% endif %}{% if round == 2 %} aria-hidden="true" tabindex="-1"{% endif %} aria-label="{{ item.data.title }}">
+        <img src="{{ item.data.image }}" alt="{% if round == 1 %}{{ item.data.image_alt or '' }}{% endif %}"{% if item.data.image_w %} width="{{ item.data.image_w }}" height="{{ item.data.image_h }}"{% endif %}{% if round == 1 and loop.index > 4 %} loading="lazy"{% endif %}>
+      </a>
 {%- endfor %}
-    </ul>
-    <p class="list-more"><a href="/writing/">모두 보기</a></p>
-  </section>
-
-  <section class="band wrap-wide" id="dramaturgy">
-    <div class="band-side">
-      <span id="dramaturg"></span><h2 class="kicker">Dramaturgy</h2>
-    </div>
-    <div class="dramaturg-body">
-      <figure class="photo-card no-crop">
-        <img src="/assets/images/ohtheyellow.jpg" width="1075" height="683" loading="lazy" alt="어두운 무대, 사다리 위에 올라선 사람과 그 아래 트렌치코트와 모자 차림으로 양팔을 벌린 사람이 함께 비춰진다.">
-        <figcaption>성북동비둘기 〈오더옐로우 Oh THe yELLOw〉, 2026. ⓒ박효경.</figcaption>
-      </figure>
-    <ul class="numbered plain">
-      <li>
-        <div>
-          <p class="meta"><span>2026.12</span><span>서울연극창작센터 서울씨어터 202</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/oh-the-yellow-2026" target="_blank" rel="noopener">〈오더옐로우 Oh THe yELLOw〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>2026.04</span><span>대학로예술극장 대극장</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/gulliverse-3" target="_blank" rel="noopener">〈걸리버스 3〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>2025.12</span><span>뚝섬플레이스</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/the-red-peter-confession" target="_blank" rel="noopener">〈빨간 피 터지는 고백〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>2025.10</span><span>뚝섬플레이스</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/the-lover" target="_blank" rel="noopener">〈The Lover 정부〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>2025.08</span><span>성수아트홀</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/the-house-of-alba-(2025)" target="_blank" rel="noopener">〈알바의집, 배로나르다〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>2025.06</span><span>성수아트홀</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/horror-is-show" target="_blank" rel="noopener">〈호러이쇼 Horror Is Show〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>2025.03</span><span>대학로예술극장 대극장</span></p>
-          <h3><a href="https://www.beedoolkeetheatre.com/ko/productions/gullivers-2" target="_blank" rel="noopener">〈걸리버스 2〉<span class="ext" aria-label="외부 링크"> ↗</span></a></h3>
-          <p class="dek">성북동비둘기</p>
-        </div>
-      </li>
-    </ul>
-    </div>
-  </section>
-
-  <section class="band wrap-wide tint mgmt" id="management">
-    <div class="band-side">
-      <h2 class="kicker">Management</h2>
-    </div>
-    <ul class="numbered plain">
-      <li>
-        <div>
-          <p class="meta"><span>Freelance</span><span>2026</span></p>
-          <p class="dek">Sync Next 26, 서울시무용단 〈무감서기〉 2026 외</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <p class="meta"><span>In-house</span><span>2012–</span></p>
-          <dl class="rows">
-            <div><dt>연극</dt><dd>〈키리에〉 2026, 〈뺨을 맞지 않고 사는 게 삶의 전부가 될 순 없더라〉 2025, 〈햄릿〉 2024, 〈빈센트 리버〉 2022, 연극열전 시즌 5·6·7·8 외 다수</dd></div>
-            <div><dt>뮤지컬</dt><dd>〈렌트〉 2023–24, 〈헤드윅〉 2014, 〈맨 오브 라만차〉 2012 외 다수</dd></div>
-            <div><dt>기타</dt><dd>서울국제공연예술제 SPAF, 서울아트마켓 PAMS, 서울재즈페스티벌, Maroon 5 콘서트 외 다수</dd></div>
-          </dl>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="band wrap-wide" id="about">
-    <div class="band-side">
-      <h2 class="kicker">About</h2>
-    </div>
-    <div class="about-body">
-      <dl class="facts">
-        <div>
-          <dt>이력</dt>
-          <dd>
-            <ul class="roles">
-              <li>서울문화재단 웹진 연극in 자문위원 <span class="when">2026.09–</span></li>
-              <li>공연평론웹진 사이:비평 필진 <span class="when">2026.04–</span></li>
-              <li>성북동비둘기 상주 드라마터그 <span class="when">2024.12–</span></li>
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt>수상</dt>
-          <dd>
-            <ul class="roles">
-              <li>2025 한국문화예술위원회 신진 비평가 육성프로그램 연극·뮤지컬 분야 우수비평가</li>
-            </ul>
-          </dd>
-        </div>
-      </dl>
-      <p class="about-cv"><a href="/cv/">English CV</a></p>
+{%- endfor %}
     </div>
   </section>
 </main>

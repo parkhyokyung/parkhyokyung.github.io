@@ -16,6 +16,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css?v={{ build }}">
 {%- if page.url == '/' %}
 <script type="application/ld+json">
@@ -38,21 +39,20 @@
 </script>
 {%- endif %}
 </head>
-<body data-cite-url="{{ site.url }}{{ page.url }}"{% if layout == 'post.njk' %} data-cite-title="{{ title }}"{% endif %}{% if page.url == '/cv/' %} data-cite-lang="en"{% endif %}>
+<body class="{{ bodyClass }}" data-cite-url="{{ site.url }}{{ page.url }}"{% if layout == 'post.njk' %} data-cite-title="{{ title }}"{% endif %}{% if page.url == '/cv/' %} data-cite-lang="en"{% endif %}>
 <header class="site-head">
-  <div class="wrap-wide">
-    <a class="site-name" href="/">Park Hyokyung</a>
+  <div class="head-row">
+    <a class="site-name" href="/"><b>Park Hyokyung</b><span>Dramaturg, Critic</span></a>
     <nav class="site-nav" aria-label="섹션">
-      <a href="/writing/">Writing</a>
-      <a href="/#dramaturgy">Dramaturgy</a>
-      <a href="/#management">Management</a>
-      <a href="/#about">About</a>
-      <a href="/cv/" lang="en"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
+      <a href="/writing/"{% if page.url and page.url.startsWith('/writing/') %} aria-current="page"{% endif %}>Writing</a>
+      <a href="/dramaturgy/"{% if page.url == '/dramaturgy/' %} aria-current="page"{% endif %}>Dramaturgy</a>
+      <a href="/about/"{% if page.url == '/about/' or page.url == '/cv/' %} aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="head-tools">
       <button class="icon-btn" type="button" id="btn-search" aria-expanded="false" aria-controls="panel" aria-label="검색">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
       </button>
+      <button class="theme-switch" type="button" id="btn-theme" role="switch" aria-checked="false" aria-label="다크 모드"><span></span></button>
       <button class="icon-btn only-narrow" type="button" id="btn-menu" aria-expanded="false" aria-controls="panel" aria-label="메뉴">
         <svg viewBox="0 0 20 20" aria-hidden="true" class="i-open"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
         <svg viewBox="0 0 20 20" aria-hidden="true" class="i-close"><path d="M5 5l10 10M15 5L5 15"/></svg>
@@ -71,10 +71,9 @@
       </div>
       <nav class="panel-nav" aria-label="메뉴">
         <a href="/writing/">Writing</a>
-        <a href="/#dramaturgy">Dramaturgy</a>
-        <a href="/#management">Management</a>
-        <a href="/#about">About</a>
-        <a href="/cv/" lang="en"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
+        <a href="/dramaturgy/">Dramaturgy</a>
+        <a href="/about/">About</a>
+        <a href="/cv/" lang="en">CV</a>
       </nav>
     </div>
   </div>
@@ -87,15 +86,8 @@
 {{ content | safe }}
 
 <footer class="site-foot">
-  <div class="wrap-wide">
-    <div class="foot-top">
-      <div class="foot-me">
-        <p class="fname">박효경 Park Hyokyung</p>
-        <p class="flinks"><a href="mailto:hyokyung.scene@gmail.com">hyokyung.scene@gmail.com</a></p>
-      </div>
-    </div>
-    <p class="foot-legal">© {{ "now" | year }} Park Hyokyung</p>
-  </div>
+  <p>©{{ "now" | year }} Park Hyokyung <span class="bar">|</span> <a href="/cv/" lang="en">CV</a></p>
+  <p><a href="mailto:hyokyung.scene@gmail.com">Email</a>, <a href="https://www.instagram.com/1evening/" target="_blank" rel="noopener">Instagram</a></p>
 </footer>
 
 <script>
@@ -122,22 +114,35 @@
 
 <script>
 (function(){
-  /* 글 분류 버튼 (전체 글 페이지) */
-  var pills=document.querySelectorAll('.pill');
-  if(pills.length){
-    var entries=document.querySelectorAll('.entry'), groups=document.querySelectorAll('[data-group]');
-    var feat=document.querySelector('.featured'), only=document.querySelectorAll('[data-only]');
+  /* 글 분류 드롭다운 (글 목록 페이지) */
+  var sel=document.getElementById('cat');
+  if(sel){
+    var cells=document.querySelectorAll('.cell');
     var apply=function(f){
-      pills.forEach(function(p){p.setAttribute('aria-pressed', p.getAttribute('data-filter')===f ? 'true':'false')});
-      entries.forEach(function(e){e.hidden=!(f==='all'||e.getAttribute('data-cat')===f)});
-      groups.forEach(function(g){g.hidden=!g.querySelector('.entry:not([hidden])')});
-      if(feat) feat.hidden=!(f==='all'||feat.getAttribute('data-cat')===f);
-      only.forEach(function(el){el.hidden=el.getAttribute('data-only')!==f});
+      sel.value=f;
+      cells.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat')===f)});
       try{history.replaceState(null,'', f==='all' ? location.pathname : '#'+f)}catch(e){}
     };
-    pills.forEach(function(p){p.addEventListener('click', function(){apply(p.getAttribute('data-filter'))})});
+    sel.addEventListener('change', function(){apply(sel.value)});
     var h=location.hash.replace('#','');
     apply(['criticism','brief','programme','academic','roundtable'].indexOf(h)>-1 ? h : 'all');
+  }
+
+  /* 라이트·다크 스위치 */
+  var tb=document.getElementById('btn-theme');
+  if(tb){
+    var isDark=function(){
+      var t=document.documentElement.getAttribute('data-theme');
+      return t ? t==='dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    };
+    var sync=function(){tb.setAttribute('aria-checked', isDark()?'true':'false')};
+    sync();
+    tb.addEventListener('click', function(){
+      var next=isDark()?'light':'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try{localStorage.setItem('theme', next)}catch(e){}
+      sync();
+    });
   }
 
   /* 펼침 메뉴와 검색 */

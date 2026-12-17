@@ -1,0 +1,27 @@
+---
+layout: base.njk
+permalink: /dramaturgy/
+title: 드라마터그
+description: 박효경이 상주 드라마터그로 함께한 성북동비둘기 공연
+---
+<main class="listing">
+  <header class="page-head wrap-wide">
+    <h1 class="page-title">Dramaturgy</h1>
+    <p class="page-note">성북동비둘기 상주 드라마터그 2024.12–</p>
+  </header>
+
+  <ul class="grid wrap-wide">
+  {%- for p in productions %}
+    <li class="cell">
+      <a class="cell-link" href="{{ p.link }}" target="_blank" rel="noopener">
+        <p class="cell-label"><span class="t">{{ p.title }}</span><span class="c">{{ p.date }} ↗</span></p>
+        {%- if p.image %}
+        <div class="cell-media"><img src="{{ p.image }}" alt="{{ p.alt or '' }}" loading="lazy"></div>
+        {%- else %}
+        <div class="cell-media text"><span>{{ p.date }}</span><span>성북동비둘기<br>{{ p.venue }}</span></div>
+        {%- endif %}
+      </a>
+    </li>
+  {%- endfor %}
+  </ul>
+</main>

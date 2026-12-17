@@ -4,40 +4,45 @@ layout: base.njk
 {%- set shareUrl = site.url + page.url -%}
 {%- set dek = subtitle or work -%}
 <main class="article">
-  <header class="post-head wrap-wide">
-    <p class="kicker">{{ category | catLabel }}</p>
+  <header class="detail-head wrap-wide">
     <h1>{{ title }}</h1>
-    {% if dek %}<p class="post-dek">{{ dek }}</p>{% endif %}
-    <div class="byline">
-      <p class="bl-text"><span class="bl"><i>Published</i> <time datetime="{{ page.date | iso }}">{{ page.date | dot }}</time></span> <span class="bl"><i>by</i> 박효경</span></p>
-      <span class="share-sep">
-        <button class="share-open" type="button" aria-haspopup="dialog" aria-controls="share">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5 16.5 9l-5 4.5V11c-4 0-6.5 1-8.5 4 .5-4.5 3-7.5 8.5-8V4.5Z"/></svg>공유
-        </button>
-      </span>
+    <div class="d-meta">
+      <p>{{ category | catLabel }}</p>
+      <p><time datetime="{{ page.date | iso }}">{{ page.date | dot }}</time></p>
+      <p><button class="share-open" type="button" aria-haspopup="dialog" aria-controls="share">Share</button></p>
+    </div>
+    <div class="d-desc">
+      {%- if dek %}<p>{{ dek }}</p>{% endif %}
+      {%- if source and source != dek %}<p>{{ source }}</p>{% endif %}
+      {%- if seen %}<p>관람 <time datetime="{{ seen | iso }}">{{ seen | dot }}</time></p>{% endif %}
     </div>
   </header>
 
   {% if image %}
   <figure class="cover wrap-wide">
-    <img src="{{ image }}" alt="{{ image_alt or '' }}"{% if image_w %} width="{{ image_w }}" height="{{ image_h }}" style="width:min(100%,{{ image_w }}px)"{% endif %}>
+    <img src="{{ image }}" alt="{{ image_alt or '' }}"{% if image_w %} width="{{ image_w }}" height="{{ image_h }}"{% endif %}>
     {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
 
-  <div class="wrap-wide">
-    <div class="prose">
+  <div class="detail-body wrap-wide">
+    <div class="prose-wrap">
+      <div class="prose">
 {{ content | safe }}
+      </div>
+      <div class="endnote">
+        {% if info %}<p class="artinfo">{{ info | nl2br | safe }}</p>{% endif %}
+        {% if link %}<p class="endlink"><a class="text-btn" href="{{ link }}" target="_blank" rel="noopener">원문 보기 ↗</a></p>{% endif %}
+      </div>
     </div>
-
-    <div class="endnote">
-      <p class="artmeta">{{ category | catLabel }}{% if source %} · {{ source }}{% elif work %} · {{ work }}{% endif %}{% if seen %} · 관람 <time datetime="{{ seen | iso }}">{{ seen | dot }}</time>{% endif %}</p>
-      {% if info %}<p class="artinfo">{{ info | nl2br | safe }}</p>{% endif %}
-      {% if link %}<p class="endlink"><a class="text-btn" href="{{ link }}" target="_blank" rel="noopener">원문 보기 ↗</a></p>{% endif %}
-    </div>
-
-    <p class="back"><a href="/writing/">← 글 목록</a></p>
   </div>
+
+  {%- set nb = collections.writing | neighbors(page.url) %}
+  <nav class="pager wrap-wide" aria-label="글 이동">
+    <div class="p-prev">{% if nb.prev %}<a href="{{ nb.prev.url }}"><span class="lab">Previous</span><span class="ttl">{{ nb.prev.data.title }}</span></a>{% endif %}</div>
+    <div class="p-all"><a href="/writing/"><span class="lab">All Writing</span><span class="ttl">Back to list</span></a></div>
+    <div class="p-next">{% if nb.next %}<a href="{{ nb.next.url }}"><span class="lab">Next</span><span class="ttl">{{ nb.next.data.title }}</span></a>{% endif %}</div>
+  </nav>
 
   <dialog class="share" id="share" aria-labelledby="share-title">
     <div class="share-top">
@@ -79,7 +84,7 @@ layout: base.njk
   var dlg=document.getElementById('share'); if(!dlg) return;
   var open=document.querySelector('.share-open'), x=dlg.querySelector('.share-x');
   var copy=dlg.querySelector('.share-copy'), more=dlg.querySelector('.share-more');
-  var url=copy.getAttribute('data-url'), title=document.querySelector('.post-head h1').textContent;
+  var url=copy.getAttribute('data-url'), title=document.querySelector('.detail-head h1').textContent;
   function show(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }
   function hide(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   open.addEventListener('click', show);

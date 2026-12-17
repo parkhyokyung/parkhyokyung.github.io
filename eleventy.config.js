@@ -56,6 +56,14 @@ export default function (config) {
     return out;
   });
 
+  config.addFilter("hasImage", (items) => items.filter((i) => i.data.image));
+  // 글 페이지의 이전·다음. 본문이 있는 글끼리만 잇는다
+  config.addFilter("neighbors", (items, url) => {
+    const list = items.filter((i) => i.data.hasPage);
+    const n = list.findIndex((x) => x.url === url);
+    return { prev: n > 0 ? list[n - 1] : null, next: n > -1 && n < list.length - 1 ? list[n + 1] : null };
+  });
+
   config.addFilter("iso", (d) => new Date(d).toISOString().slice(0, 10));
 
   const CAT = { criticism: "비평", brief: "단평", programme: "프로그램 글", academic: "논문", roundtable: "좌담·인터뷰" };
