@@ -417,3 +417,9 @@ body:has(.cv-lede) h1,body:has(.cv-lede) .page-title{font-size:36px;font-weight:
 .cv-head .kicker{font-size:13px;font-weight:500;letter-spacing:-.05em;color:var(--ink-3)}
 .cv-lede{letter-spacing:-.02em;line-height:1.7;color:var(--ink)}
 .cv-photo figcaption,.cover figcaption{letter-spacing:-.02em}
+/* 푸터: 행간 좁히고 이메일을 CV 줄에 맞춤 */
+.site-foot{align-items:flex-end}
+.foot-links{margin-top:0}
+.foot-links a{padding-block:2px;line-height:1.4}
+.foot-left p{margin:0;line-height:1.4}
+.site-foot>p{margin:0;line-height:1.4;padding-block:2px}
