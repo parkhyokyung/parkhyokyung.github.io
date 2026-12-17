@@ -592,8 +592,6 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .strip-item{height:250px}
   .strip-track{gap:10px;animation-name:strip-s}
   .home .site-foot{padding-top:100px}
-  /* 이메일은 © 줄에 맞춘다 */
-  .site-foot{align-items:flex-start}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.strip-track{animation:none}}
 
@@ -629,13 +627,13 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .pager{margin-bottom:0}
 }
 
-/* 푸터 오른쪽: 이메일, About에서는 디자인 출처까지. 메뉴와 같은 글씨.
-   PC는 이메일이 CV 줄, 휴대폰은 이메일이 © 줄이고 출처가 CV 줄 */
+/* 푸터 오른쪽: 이메일은 모든 화면, 모든 페이지에서 항상 CV 줄(맨 아래). 올리지 않는다.
+   About의 디자인 출처는 그 위, About 줄 */
 .foot-right{display:flex;flex-direction:column-reverse;gap:6.6px;text-align:right}
 .foot-right p{font-size:12px;line-height:14.4px;font-weight:500;letter-spacing:-.05em}
 .foot-right a{display:block}
 /* 휴대폰: 출처가 길어도 줄이 밀리지 않게 폭을 고정하고 왼쪽으로 뻗는다 */
-@media (max-width:760px){.site-foot{flex-wrap:nowrap}.foot-right{width:40px;flex:none;align-items:flex-end;white-space:nowrap;flex-direction:column;justify-content:space-between;align-self:stretch;padding-top:1px}}
+@media (max-width:760px){.site-foot{flex-wrap:nowrap}.foot-right{width:40px;flex:none;align-items:flex-end;white-space:nowrap}}
 /* 디자인 출처는 부제와 같은 연한 회색 */
 .foot-right p+p a{color:var(--ink-3)}
 .foot-right p+p a:hover{color:var(--ink)}
