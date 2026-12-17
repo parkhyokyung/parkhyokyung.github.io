@@ -636,3 +636,6 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 .foot-right a{display:block}
 /* 휴대폰: 출처가 길어도 줄이 밀리지 않게 폭을 고정하고 왼쪽으로 뻗는다 */
 @media (max-width:760px){.site-foot{flex-wrap:nowrap}.foot-right{width:40px;flex:none;align-items:flex-end;white-space:nowrap;flex-direction:column;justify-content:space-between;align-self:stretch;padding-top:1px}}
+/* 디자인 출처는 부제와 같은 연한 회색 */
+.foot-right p+p a{color:var(--ink-3)}
+.foot-right p+p a:hover{color:var(--ink)}
