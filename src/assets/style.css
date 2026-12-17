@@ -331,3 +331,25 @@ a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;
   .cell-label{font-size:15px}
 }
 .r-title,.r-sub,.cell-label .t{text-transform:none!important}
+
+/* CV: 글 목록과 같은 행 구조. 왼쪽 날짜, 오른쪽 제목과 부제, 행마다 가는 선 */
+.cv em,.cv i{font-style:normal}
+.cv .ext{display:none}
+.cv .numbered{border-top:1px solid var(--line)}
+.cv .numbered li{padding-block:14px;border-bottom:1px solid var(--line)}
+.cv .meta{display:flex;flex-direction:column;gap:2px;color:var(--ink-3)}
+.cv .meta > * + *::before{content:none}
+.cv .meta span:first-child{color:var(--ink)}
+.cv .band-side{margin-bottom:12px}
+@media (max-width:760px){
+  .cv .numbered li > div{grid-template-columns:6.75rem minmax(0,1fr);column-gap:16px;row-gap:3px}
+  .cv .numbered li > div > *{grid-column:2}
+  .cv .numbered li > div > .meta{grid-column:1;grid-row:1/span 8}
+  .cv .numbered h3,.cv .dek,.cv .rows dd,.cv .support{font-size:15px;line-height:1.5}
+  .cv .meta{font-size:13px}
+  .cv .rows{gap:10px}
+  .cv .rows > div{grid-template-columns:minmax(0,1fr)}
+  .cv .rows dt{font-size:12px}
+  .cv .dek,.cv .support{color:var(--ink-2)}
+}
+@media (max-width:760px){.cv .meta{font-size:11.5px;letter-spacing:0}.cv .numbered li > div{grid-template-columns:7.5rem minmax(0,1fr)}}
