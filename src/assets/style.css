@@ -449,3 +449,30 @@ body:has(.cv-lede) h1,body:has(.cv-lede) .page-title{font-size:36px;font-weight:
 /* 푸터: 레퍼런스와 같이 ©는 13px, 링크와 이메일은 12px */
 .foot-left>p:first-child{font-size:13px}
 .foot-links a,.site-foot>p{font-size:12px}
+
+/* 전 페이지 공통 규격(영문 CV 기준): 14px/1.4/-.05em, 섹션 제목 16px/500, 제목 30px */
+body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.05em;text-transform:uppercase}
+@media (min-width:861px){body:has(.cv-lede) h1,.page-title{font-size:36px}}
+.cv .rows dt{font-size:14px;letter-spacing:-.05em;line-height:1.4}
+/* About */
+.about-bio p,.about-contact p,.about-contact a{font-size:14px;line-height:1.4;letter-spacing:-.05em;color:var(--ink)}
+.about-bio p + p{margin-top:14px}
+.about-contact .lab{font-size:14px;font-weight:500;line-height:1.4}
+.sec h2{font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-.05em}
+.rowlist li,.rowlist .when,.rowlist li span,.rowlist li span:nth-child(3){font-size:14px;line-height:1.4;letter-spacing:-.05em}
+.rowlist .when,.rowlist li span:nth-child(2){color:var(--ink)}
+.rowlist li span:nth-child(3){color:var(--ink-3)}
+.rowlist li{padding-block:10px}
+/* Writing, Dramaturgy */
+.select span{font-size:16px;font-weight:500;letter-spacing:-.05em;line-height:1.4}
+.row-link,.r-date,.r-title,.r-sub,.r-cat,.cell-label,.cell-label .t,.cell-label .c{font-size:14px;line-height:1.4;letter-spacing:-.05em;font-weight:400}
+.r-date,.r-title{color:var(--ink)}
+.r-sub,.r-cat,.cell-label .c{color:var(--ink-3)}
+.row-link{padding-block:10px;border-bottom:0}
+.lead-list{border-top:0}
+@media (max-width:860px){
+  .row-link{padding-block:10px;font-size:14px;line-height:1.4;gap:0 16px}
+  .r-cat{font-size:14px}
+}
+.cv .rows dd,.cv .rows dt,.cv .numbered h3,.cv .dek{font-size:14px;line-height:1.4;letter-spacing:-.05em}
+.about-bio,.about-bio p,.about-bio p:nth-child(2){color:var(--ink)}
