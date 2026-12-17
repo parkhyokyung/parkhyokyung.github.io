@@ -504,3 +504,15 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 @media (min-width:1101px){.pages{grid-column:5/13}}
 @media (min-width:761px) and (max-width:1100px){.pages{grid-column:6/13}}
 .pages{grid-column:auto!important}
+
+/* Category: 레퍼런스 NEWS와 같은 배치. 제목 아래 왼쪽에 라벨, 그 아래 화살표 있는 박스 */
+.page-head{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:90px}
+.select-box{width:auto}
+.select-box::after{display:none}
+.select{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+.select span{color:var(--ink);font-size:14px;font-weight:400;line-height:17px;letter-spacing:-.05em}
+.select select{min-width:180px;width:180px;height:40px;padding:0 36px 0 12px;border:0;border-radius:10px;font-size:14px;color:var(--ink);background-color:rgba(186,186,186,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23111' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.select select:focus,.select select:focus-visible{outline:0;box-shadow:0 0 0 1px #0099ff}
+@media (max-width:760px){.page-head{flex-wrap:nowrap}.select{align-items:flex-start}.select select{flex:none}}
+/* 페이지 버튼은 가운데 */
+.pages{justify-content:center}
