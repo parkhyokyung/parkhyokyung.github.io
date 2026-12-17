@@ -1,6 +1,8 @@
 @import url("fonts/latin.css");
 @import url("fonts/pretendard.css");
 @import url("fonts/noto-serif-kr.css");
+@font-face{font-family:"Work Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/work-sans/work-sans-latin-wght-normal.woff2") format("woff2-variations"),url("fonts/work-sans/work-sans-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Work Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/work-sans/work-sans-latin-wght-italic.woff2") format("woff2-variations"),url("fonts/work-sans/work-sans-latin-wght-italic.woff2") format("woff2")}
 
 /* Structure after serinmedia.framer.website: full-bleed header, one-screen home with a
    photo filmstrip, 4-column image grid, 3-column work header, plain row lists. */
@@ -9,7 +11,7 @@
   --ink:#161616; --ink-2:#6f6f6f; --ink-3:#a8a8a8; --line:#e6e6e6;
   --band:var(--tile); --yellow:var(--ink); --on-yellow:var(--paper);
   --gut:clamp(16px,1.8vw,28px);
-  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --sans:"Work Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --kr:var(--sans);
   --book:var(--sans);
   --measure:700px;
@@ -354,3 +356,14 @@ a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;
 }
 @media (max-width:760px){.cv .meta{font-size:11.5px;letter-spacing:0}.cv .numbered li > div{grid-template-columns:7.5rem minmax(0,1fr)}}
 .cv em,.cv i{font-style:italic}
+
+/* 기준 사이트의 타이포: Work Sans, 라벨은 500 대문자에 글자 간격 -0.05em, 큰 제목은 600 */
+.site-name,.site-nav,.site-foot,.select span,.about-contact .lab,.pager .lab,.about-cv,.nf-links,.sec h2,.cv .kicker,.cv-head .kicker,.cv-updated,.text-btn{font-weight:500;letter-spacing:-.05em}
+.site-name{font-size:14px}.site-name b{font-weight:500}
+.site-nav{font-size:13px}
+.site-foot{font-size:12px}
+.page-title,.cv-head h1{font-weight:600;letter-spacing:-.05em}
+.cell-label,.cell-label .c,.row-link,.rowlist li,.cv .numbered h3,.cv .dek,.cv .meta,.cv .rows dd,.cv .rows dt,.d-meta,.d-desc,.pager .ttl,.about-bio,.about-contact,.artinfo,.share-open{letter-spacing:-.02em}
+.cell-label{font-weight:500}
+.statement h1{font-weight:500;letter-spacing:-.04em}
+.cv em,.cv i,em,i,cite{font-style:italic}
