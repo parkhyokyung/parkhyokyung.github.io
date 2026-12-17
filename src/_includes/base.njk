@@ -77,10 +77,11 @@
 {{ content | safe }}
 
 <footer class="site-foot">
-  <div>
+  <div class="foot-left">
     <p>©{{ "now" | year }} Park Hyokyung</p>
-    <p class="foot-links"><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>, <a href="/cv/" lang="en"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>, <a href="mailto:hyokyung.scene@gmail.com">Email</a></p>
+    <p class="foot-links"><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a><a href="/cv/" lang="en"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a></p>
   </div>
+  <p><a href="mailto:hyokyung.scene@gmail.com">Email</a></p>
 </footer>
 
 <script>

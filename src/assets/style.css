@@ -391,3 +391,16 @@ a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;
 .about-contact .lab{font-size:13px;font-weight:500;letter-spacing:-.05em;color:var(--ink);margin-bottom:4px}
 .about-contact a{border-bottom:0}
 .about-contact a:hover{color:var(--ink-3)}
+
+/* 푸터: 왼쪽에 ©와 세로로 쌓은 링크, 오른쪽에 이메일 */
+.site-foot{align-items:flex-start}
+.foot-links{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.foot-links a{display:block;padding-block:5px}
+.statement h1{max-width:none;font-size:clamp(30px,4.6vw,68px);line-height:1.2}
+.rule{border-top-color:var(--ink)}
+.sec h2{font-size:14px}
+@media (max-width:860px){
+  .rowlist li{grid-template-columns:6.75rem minmax(0,1fr);column-gap:16px;row-gap:2px;padding-block:10px}
+  .rowlist li .when{grid-column:1;grid-row:1/span 2}
+  .rowlist li span:nth-child(2),.rowlist li span:nth-child(3){grid-column:2}
+}
