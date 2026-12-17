@@ -579,3 +579,21 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 /* 대표글 제목 아래 한 줄: 극단과 작품명 */
 .lead-feature .cell-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
 .lead-feature .cell-label .s{grid-column:1/-1;color:var(--ink-3)}
+
+/* 휴대폰 첫 화면: 레퍼런스 수치. 사진 띠는 높이 250px로 화면 바닥에서 80px 위에 끝나고,
+   하단 정보는 그 아래 100px, 스크롤하면 나온다 */
+@keyframes strip-s{to{transform:translateX(calc(-50% - 5px))}}
+@media (max-width:760px){
+  body.home{height:auto;min-height:0;overflow:visible}
+  .home-main{flex:none!important;height:calc(100vh - 142px);min-height:430px}
+  .statement{align-items:flex-start;padding-top:92px}
+  .statement h1{font-size:17px;line-height:1.35}
+  .strip{padding-bottom:0}
+  .strip-item{height:250px}
+  .strip-track{gap:10px;animation-name:strip-s}
+  .home .site-foot{padding-top:100px}
+  /* 이메일은 © 줄에 맞춘다 */
+  .site-foot{align-items:flex-start}
+  .site-foot>p{padding-top:1px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.strip-track{animation:none}}
