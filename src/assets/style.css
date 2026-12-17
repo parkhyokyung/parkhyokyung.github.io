@@ -516,3 +516,28 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 @media (max-width:760px){.page-head{flex-wrap:nowrap}.select{align-items:flex-start}.select select{flex:none}}
 /* 페이지 버튼은 가운데 */
 .pages{justify-content:center}
+
+/* 글 목록 머리: Category는 제목 오른쪽(원래 위치). Writing과 Dramaturgy는 머리 높이와 본문 시작 위치를 같게 */
+.page-head{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;flex-wrap:nowrap;gap:16px;min-height:65px;padding-top:58px;box-sizing:content-box;margin-bottom:100px}
+.page-head .page-title{margin:0}
+.select-box{width:auto;flex:none}
+.select select{min-width:130px;width:130px}
+@media (min-width:861px){.select select{min-width:180px;width:180px}}
+@media (max-width:760px){.page-head{flex-wrap:nowrap}}
+
+/* About: 레퍼런스 순서(사진, Contact, 소개)와 간격. 이메일은 대문자 500 */
+.about-contact a,.about-contact .lab{font-size:14px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;line-height:1.4;color:var(--ink)}
+@media (max-width:860px){
+  .about .page-title{margin-top:22px}
+  .about-top{display:flex;flex-direction:column;gap:0;margin-top:109px}
+  .about-portrait{width:163px;max-width:163px;margin-bottom:41px}
+  .about-contact{margin-bottom:37px}
+  .about-contact p + p{margin-top:17px}
+  .about-bio p + p{margin-top:19.6px}
+  .rule{margin:45px 0 35px}
+  .sec h2{margin-bottom:3px}
+  .sec{padding-bottom:25px}
+  .rowlist li{padding-block:15px}
+}
+.page-head{margin-bottom:60px}
+@media (min-width:861px){.about-portrait,.about-bio,.about-contact{grid-row:1}.about-portrait{width:163px;max-width:163px}}
