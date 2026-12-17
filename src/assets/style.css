@@ -574,3 +574,8 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 /* About 사진: 레퍼런스 인물 사진과 같은 6:7 직사각형, 폭 163px */
 .about-portrait{border-radius:0;aspect-ratio:6/7;width:163px;max-width:163px;height:auto;object-fit:cover}
 @media (max-width:860px){.about-portrait{margin-bottom:41px}}
+
+
+/* 대표글 제목 아래 한 줄: 극단과 작품명 */
+.lead-feature .cell-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+.lead-feature .cell-label .s{grid-column:1/-1;color:var(--ink-3)}

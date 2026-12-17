@@ -28,7 +28,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
   <div class="lead wrap-wide">
     <div class="lead-feature cell" data-cat="{{ feat.data.category }}">
       <a class="cell-link" href="{{ fhref }}"{% if not feat.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
-        <p class="cell-label"><span class="t">{{ feat.data.title }}</span><span class="c">{{ feat.data.category | catLabel }}</span></p>
+        <p class="cell-label"><span class="t">{{ feat.data.title }}</span><span class="c">{{ feat.data.category | catLabel }}</span>{% if feat.data.image and feat.data.work %}<span class="s">{{ feat.data.work }}</span>{% endif %}</p>
         {%- if feat.data.image %}
         <div class="cell-media"><img src="{{ feat.data.image }}" alt="{{ feat.data.image_alt or '' }}"></div>
         {%- else %}
