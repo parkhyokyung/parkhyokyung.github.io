@@ -542,3 +542,32 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 .page-head{margin-bottom:60px}
 @media (min-width:861px){.about-portrait,.about-bio,.about-contact{grid-row:1}.about-portrait{width:163px;max-width:163px}}
 .uc{text-transform:uppercase}
+
+/* 전체 감사 반영: 헤더, 글 상세, 404를 사이트 규격으로 */
+.site-name{font-size:14px}
+.site-nav{font-size:13px;letter-spacing:-.05em}
+@media (max-width:760px){
+  .site-name{font-size:14px;letter-spacing:-.05em}
+  .site-nav{gap:14px;font-size:13px;letter-spacing:-.05em}
+  .head-row{gap:0}
+}
+/* 글 상세 */
+.detail-head{padding-top:58px;padding-bottom:clamp(36px,5vw,56px)}
+.detail-head h1{font-size:30px;font-weight:600;line-height:1.25;letter-spacing:-.05em}
+.d-meta,.d-desc,.d-meta *,.d-desc *,.share-open,.artinfo,.text-btn,.cover figcaption{font-size:14px;line-height:1.4;letter-spacing:-.05em}
+.d-desc p + p{margin-top:0}
+.cover figcaption{margin-top:10px;color:var(--ink-3)}
+.prose,.prose p{font-size:14px;line-height:2;letter-spacing:-.03em}
+.prose h2{font-size:16px;font-weight:500;letter-spacing:-.05em;line-height:1.4;margin:2.4em 0 .8em}
+.prose blockquote,.prose blockquote p,.prose blockquote p + p{font-size:14px;line-height:2;letter-spacing:-.03em}
+.prose blockquote p + p{color:var(--ink-3)}
+.artinfo{color:var(--ink-3)}
+.pager a,.pager .lab,.pager .ttl{font-size:14px;line-height:1.4;letter-spacing:-.05em}
+.pager .lab{font-weight:400;color:var(--ink-3)}
+.pager .ttl{margin-top:0;color:var(--ink)}
+.nf-text{font-size:14px;line-height:1.4;letter-spacing:-.05em;color:var(--ink-3)}
+.nf-links{font-size:14px;letter-spacing:-.05em}
+/* 검색 결과: 입력창과 같은 왼쪽 선, 14px 한 단계 */
+.results a{padding:10px 0}
+.r-meta,.results .r-title,.no-hit{font-size:14px;line-height:1.4;letter-spacing:-.05em}
+.no-hit{padding-left:0}

@@ -115,7 +115,7 @@
     var items=document.querySelectorAll('.item');
     var nav=document.getElementById('pages');
     var PER=10, cur='all', page=1;
-    var render=function(){
+    var paginate=function(){
       var vis=[].filter.call(items,function(c){return cur==='all'||c.getAttribute('data-cat')===cur});
       var total=Math.max(1,Math.ceil(vis.length/PER));
       if(page>total) page=total;
@@ -129,7 +129,7 @@
         b.type='button'; b.textContent=label; b.setAttribute('aria-label',aria||label+'쪽');
         if(on) b.setAttribute('aria-current','page');
         if(n<1||n>total) b.disabled=true;
-        b.addEventListener('click',function(){page=n;render();var t=document.querySelector('.lead-list');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-80})});
+        b.addEventListener('click',function(){page=n;paginate();var t=document.querySelector('.lead-list');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-80})});
         nav.appendChild(b);
       };
       add('이전',page-1,false,'이전 쪽');
@@ -140,7 +140,7 @@
       sel.value=f; cur=f; page=1;
       var feat=document.querySelector('.cell');
       if(feat) feat.hidden=!(f==='all'||feat.getAttribute('data-cat')===f);
-      render();
+      paginate();
       try{history.replaceState(null,'', f==='all' ? location.pathname : '#'+f)}catch(e){}
     };
     sel.addEventListener('change', function(){apply(sel.value)});
