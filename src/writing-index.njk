@@ -36,7 +36,8 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
         {%- endif %}
       </a>
     </div>
-    <ul class="lead-list rowlinks">
+    <div class="lead-list">
+    <ul class="rowlinks">
     {%- for item in all %}{% if item.page.inputPath != feat.page.inputPath %}
     {%- set href = item.url if item.data.hasPage else item.data.link %}
       <li class="item" data-cat="{{ item.data.category }}">
@@ -49,5 +50,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
       </li>
     {%- endif %}{% endfor %}
     </ul>
+    <nav class="pages" id="pages" aria-label="페이지" hidden></nav>
+    </div>
   </div>
 </main>
