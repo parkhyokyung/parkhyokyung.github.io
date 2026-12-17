@@ -597,3 +597,41 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .site-foot>p{padding-top:1px}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.strip-track{animation:none}}
+
+/* Dramaturgy: 모든 작품에 사진. 대표작 옆으로 PC 3칸, 휴대폰은 아래로 2칸 */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gut)}
+.works .cell-link{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.works .cell-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+.works .cell-label .s{grid-column:1/-1;color:var(--ink-3)}
+.works-credit{grid-column:1/-1;color:var(--ink-3)}
+.works-credit,.design-credit{font-size:12px;line-height:1.4;letter-spacing:-.05em}
+.design-credit{color:var(--ink-3);margin-top:28px;padding-bottom:40px}
+.design-credit a{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.design-credit a:hover{color:var(--ink)}
+@media (min-width:761px) and (max-width:1100px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 휴대폰 전 페이지: 첫 화면의 비율을 따른다.
+   큰 글자는 17px 하나, 나머지는 14px. 제목은 소개글과 같은 높이에서 시작하고
+   제목 아래와 하단 정보 위는 100px, 사진 사이는 10px */
+@media (max-width:760px){
+  .page-title,body:has(.cv-lede) h1,.detail-head h1{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.04em}
+  .sec h2,.cv .band-side h2,.cv .band-side .kicker,.prose h2{font-size:14px}
+  .page-head{padding-block:58px 0;margin-bottom:100px}
+  .page-head .page-title{line-height:40px}
+  .about,.cv{padding-top:92px}
+  .about .page-title,.cv-head,.cv h1{margin:0;padding-top:0}
+  .about-top,.cv-lede{margin-top:100px}
+  .detail-head{padding-top:92px}
+  .lead{row-gap:40px;padding-bottom:0}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 10px}
+  .works .cell-label{grid-template-columns:minmax(0,1fr)}
+  .works .cell-label .c{grid-row:3}
+  .site-foot{padding-top:100px}
+  .design-credit{padding-bottom:0}
+}
+@media (max-width:760px){
+  /* 사진은 첫 화면처럼 원래 비율로. 위아래 띠를 두지 않는다 */
+  .cover img{aspect-ratio:auto;height:auto;max-height:none;background:none}
+  .about,.cv,.article{padding-bottom:0}
+  .pager{margin-bottom:0}
+}
