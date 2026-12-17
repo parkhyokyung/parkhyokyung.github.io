@@ -677,3 +677,64 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .p-prev{grid-column:1;grid-row:1}.p-next{grid-column:2;grid-row:1;text-align:right}.p-all{grid-column:1/-1;grid-row:2}
 }
 .post .prose blockquote p + p{margin-top:16px}
+
+/* PC 전 페이지. 레퍼런스 비율: 작은 소개글과 낮은 사진 띠, 4칸 격자,
+   제목은 모든 페이지에서 같은 높이, 본문은 화면 위에서 365px */
+@media (min-width:761px){
+  .statement h1{max-width:17.5em;font-size:18px;line-height:1.4;letter-spacing:-.04em}
+  .strip-item{height:clamp(220px,30vh,340px)}
+  .strip-track{gap:10px;animation-name:strip-s}
+
+  .page-title,body:has(.cv-lede) h1,.cv h1{font-size:36px;line-height:43px;margin:0}
+  .page-head{padding-block:88px 0;margin-bottom:142px}
+  .about,.cv{padding-top:110px}
+
+  /* Writing: 대표글 1칸, 목록 오른쪽 */
+  .lead{row-gap:56px}
+  .lead-feature{grid-column:1/4}
+  .lead-list{grid-column:5/13}
+  .rowlinks .item:first-child .row-link{padding-top:0}
+
+  /* Dramaturgy: 일곱 작품 모두 같은 크기 */
+  .lead:has(.works){grid-template-columns:repeat(4,minmax(0,1fr));gap:56px var(--gut)}
+  .lead:has(.works) .lead-feature{grid-column:auto}
+  .works{display:contents}
+
+  /* About: 사진 아래 연락처, 소개글은 목록 둘째 칸에 맞춘다 */
+  .about-top{margin-top:142px;row-gap:36px}
+  .about-portrait{grid-column:1/4;grid-row:1}
+  .about-contact{grid-column:1/4;grid-row:2}
+  .about-contact p + p{margin-top:12px}
+  .about-bio{grid-column:4/9;grid-row:1;max-width:600px}
+  .about .rule{margin:48px 0 72px}
+
+  /* CV: About과 같은 배치. 사진은 원래 비율로 작게 */
+  .cv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-content:start;width:100%}
+  .cv > *{grid-column:1/-1}
+  .cv-head{display:contents}
+  .cv h1{grid-column:1/-1}
+  .cv-lede{grid-column:4/9;grid-row:2;max-width:600px;margin-top:142px}
+  .cv-updated{grid-column:4/9;grid-row:3;margin-top:16px}
+  .cv .cover{grid-column:1/4;grid-row:2/span 3;margin:142px 0 72px}
+  .cv .cover img{width:100%;height:auto;max-height:none;aspect-ratio:auto;background:none}
+
+  /* 글 페이지 */
+  .post{padding-top:90px}
+  .post-head,.post-info{max-width:640px}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .lead:has(.works){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lead-feature{grid-column:1/5}
+}
+@media (min-width:861px){
+  /* 목록의 둘째, 셋째 칸을 12칸 격자의 4번째, 8번째 칸에 정확히 맞춘다 */
+  .rowlist li,.cv .numbered li > div{--c:calc((100% - 11*var(--gut))/12);grid-template-columns:calc(3*var(--c) + 2*var(--gut)) calc(4*var(--c) + 3*var(--gut)) minmax(0,1fr)}
+  .cv .band:first-of-type{padding-top:72px}
+}
+/* 큰 모니터에서도 헤더, 제목, 본문, 푸터의 왼쪽 선을 하나로 */
+.wrap-wide{max-width:none}
+main.wrap-wide{width:100%}
+@media (min-width:761px) and (max-width:860px){
+  .about .page-title{margin-top:0}
+  .pager{padding-bottom:64px}
+}
