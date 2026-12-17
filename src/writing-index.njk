@@ -28,7 +28,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
   <div class="lead wrap-wide">
     <div class="lead-feature cell" data-cat="{{ feat.data.category }}">
       <a class="cell-link" href="{{ fhref }}"{% if not feat.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
-        <p class="cell-label"><span class="t">{{ feat.data.title }}</span><span class="c">{{ feat.data.category | catLabel }}{% if not feat.data.hasPage %} ↗{% endif %}</span></p>
+        <p class="cell-label"><span class="t">{{ feat.data.title }}</span><span class="c">{{ feat.data.category | catLabel }}</span></p>
         {%- if feat.data.image %}
         <div class="cell-media"><img src="{{ feat.data.image }}" alt="{{ feat.data.image_alt or '' }}"></div>
         {%- else %}
@@ -44,7 +44,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
           <time class="r-date" datetime="{{ item.date | iso }}">{{ item.date | dot }}</time>
           <span class="r-title">{{ item.data.title }}</span>
           <span class="r-sub">{%- for sl in item.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
-          <span class="r-cat">{{ item.data.category | catLabel }}{% if href and not item.data.hasPage %} ↗{% endif %}</span>
+          <span class="r-cat">{{ item.data.category | catLabel }}</span>
         </{{ 'a' if href else 'div' }}>
       </li>
     {%- endif %}{% endfor %}
