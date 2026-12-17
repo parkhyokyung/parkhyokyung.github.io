@@ -603,8 +603,7 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 .works .cell-link{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .works .cell-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
 .works .cell-label .s{grid-column:1/-1;color:var(--ink-3)}
-.works-credit{grid-column:1/-1;color:var(--ink-3)}
-.works-credit,.design-credit{font-size:12px;line-height:1.4;letter-spacing:-.05em}
+.design-credit{font-size:12px;line-height:1.4;letter-spacing:-.05em}
 .design-credit{color:var(--ink-3);margin-top:28px;padding-bottom:40px}
 .design-credit a{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .design-credit a:hover{color:var(--ink)}
