@@ -571,3 +571,6 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 .results a{padding:10px 0}
 .r-meta,.results .r-title,.no-hit{font-size:14px;line-height:1.4;letter-spacing:-.05em}
 .no-hit{padding-left:0}
+/* About 사진: 레퍼런스 인물 사진과 같은 6:7 직사각형, 폭 163px */
+.about-portrait{border-radius:0;aspect-ratio:6/7;width:163px;max-width:163px;height:auto;object-fit:cover}
+@media (max-width:860px){.about-portrait{margin-bottom:41px}}
