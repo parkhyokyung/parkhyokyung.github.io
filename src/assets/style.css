@@ -423,3 +423,29 @@ body:has(.cv-lede) h1,body:has(.cv-lede) .page-title{font-size:36px;font-weight:
 .foot-links a{padding-block:2px;line-height:1.4}
 .foot-left p{margin:0;line-height:1.4}
 .site-foot>p{margin:0;line-height:1.4;padding-block:2px}
+
+/* CV: 레퍼런스 About과 같은 규격. 전부 대문자 14px/1.4, 섹션 제목 16px, 제목 30px */
+.cv-head .kicker{display:none}
+.cv,.cv *{text-transform:uppercase}
+.cv h1{font-size:30px;font-weight:600;letter-spacing:-.05em;line-height:1.2;margin:0}
+.cv-lede,.cv .numbered h3,.cv .dek,.cv .support,.cv .meta,.cv .sec-lede,.cv .cover figcaption,.cv-updated{font-size:14px;line-height:1.4;letter-spacing:-.05em;font-weight:400}
+.cv-lede{max-width:44em;margin-top:40px;color:var(--ink)}
+.cv-updated,.cv .cover figcaption{color:var(--ink-3)}
+.cv .band-side h2,.cv .band-side .kicker{font-size:16px;font-weight:500;letter-spacing:-.05em;line-height:1.4;color:var(--ink)}
+.cv .meta{gap:0}
+.cv .numbered{border-top:0}
+.cv .numbered li{border-bottom:0;padding-block:10px}
+.cv .dek,.cv .support,.cv .meta span:not(:first-child){color:var(--ink-3)}
+.cv .band,.cv .band.tint{background:none;padding-top:0}
+.cv .band + .band{margin-top:clamp(28px,5vw,56px)}
+.cv .cover{margin-bottom:40px}
+.cv .band:first-of-type{border-top:1px solid var(--ink);padding-top:28px}
+.cv .numbered h3,.cv .numbered h3 a{font-weight:400}
+.cv em,.cv i{font-style:italic}
+@media (max-width:860px){
+  .cv .numbered h3,.cv .dek,.cv .rows dd,.cv .support,.cv .meta{font-size:14px;line-height:1.4;letter-spacing:-.05em}
+}
+@media (max-width:760px){.cv .meta{font-size:14px;letter-spacing:-.05em}}
+/* 푸터: 레퍼런스와 같이 ©는 13px, 링크와 이메일은 12px */
+.foot-left>p:first-child{font-size:13px}
+.foot-links a,.site-foot>p{font-size:12px}
