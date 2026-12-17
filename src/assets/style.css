@@ -367,3 +367,22 @@ a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;
 .cell-label{font-weight:500}
 .statement h1{font-weight:500;letter-spacing:-.04em}
 .cv em,.cv i,em,i,cite{font-style:italic}
+
+/* 글자 크기는 두 단계만: 본문 14px, 부가 정보 12px */
+#btn-search{display:grid}
+.head-row .site-name{margin-right:auto}
+.head-tools{margin-left:20px}
+.row-link,.cell-label,.rowlist li,.cv .numbered h3,.cv .rows dd,.about-bio,.d-desc,.pager .ttl,.about-contact{font-size:14px}
+.cell-label .c,.r-date,.r-sub,.r-cat,.rowlist .when,.rowlist li span:nth-child(3),.cv .dek,.cv .support,.cv .meta,.cv .rows dt,.cv .sec-lede,.about-contact .lab,.pager .lab,.cover figcaption,.cv-photo figcaption,.d-meta,.page-note,.artinfo,.cv-updated{font-size:12px}
+.cv .numbered h3,.cv .dek,.cv .rows dd,.cv .support,.cv .meta{line-height:1.6}
+.cv-lede{font-size:14px}
+@media (max-width:760px){
+  .row-link,.cell-label{font-size:14px}
+  .r-date,.r-sub,.r-cat,.cell-label .c{font-size:12px}
+  .r-cat{font-size:12px}
+  .cv .numbered h3,.cv .rows dd{font-size:14px}
+  .cv .dek,.cv .support,.cv .meta,.cv .rows dt{font-size:12px}
+  .site-name{font-size:12px;margin-right:auto}
+  .site-nav{gap:12px;font-size:12px}
+  .head-tools{margin-left:14px}
+}

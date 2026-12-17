@@ -52,11 +52,6 @@
       <button class="icon-btn" type="button" id="btn-search" aria-expanded="false" aria-controls="panel" aria-label="검색">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
       </button>
-      <button class="theme-switch" type="button" id="btn-theme" role="switch" aria-checked="false" aria-label="다크 모드"><span></span></button>
-      <button class="icon-btn only-narrow" type="button" id="btn-menu" aria-expanded="false" aria-controls="panel" aria-label="메뉴">
-        <svg viewBox="0 0 20 20" aria-hidden="true" class="i-open"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
-        <svg viewBox="0 0 20 20" aria-hidden="true" class="i-close"><path d="M5 5l10 10M15 5L5 15"/></svg>
-      </button>
     </div>
   </div>
   <div class="panel" id="panel" hidden data-mode="menu">
@@ -126,23 +121,6 @@
     sel.addEventListener('change', function(){apply(sel.value)});
     var h=location.hash.replace('#','');
     apply(['criticism','brief','programme','academic','roundtable'].indexOf(h)>-1 ? h : 'all');
-  }
-
-  /* 라이트·다크 스위치 */
-  var tb=document.getElementById('btn-theme');
-  if(tb){
-    var isDark=function(){
-      var t=document.documentElement.getAttribute('data-theme');
-      return t ? t==='dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    };
-    var sync=function(){tb.setAttribute('aria-checked', isDark()?'true':'false')};
-    sync();
-    tb.addEventListener('click', function(){
-      var next=isDark()?'light':'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try{localStorage.setItem('theme', next)}catch(e){}
-      sync();
-    });
   }
 
   /* 펼침 메뉴와 검색 */
