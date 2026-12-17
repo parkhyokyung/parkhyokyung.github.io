@@ -404,3 +404,16 @@ a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;
   .rowlist li .when{grid-column:1;grid-row:1/span 2}
   .rowlist li span:nth-child(2),.rowlist li span:nth-child(3){grid-column:2}
 }
+
+/* CV: About과 같은 크기, 굵기, 자간으로 통일 */
+.kicker{font-size:13px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase}
+h1{letter-spacing:-.05em}
+.cv-lede,.sec-lede,figcaption,.cv-updated,.dek{letter-spacing:-.02em}
+.cv-lede{font-size:14px;font-weight:400}
+.cv-updated,.sec-lede,figcaption{font-size:12px}
+.cv-updated{font-weight:400}
+body:has(.cv-lede) h1,body:has(.cv-lede) .page-title{font-size:36px;font-weight:600;text-transform:uppercase;letter-spacing:-.05em}
+@media (max-width:860px){body:has(.cv-lede) h1{font-size:36px}}
+.cv-head .kicker{font-size:13px;font-weight:500;letter-spacing:-.05em;color:var(--ink-3)}
+.cv-lede{letter-spacing:-.02em;line-height:1.7;color:var(--ink)}
+.cv-photo figcaption,.cover figcaption{letter-spacing:-.02em}
