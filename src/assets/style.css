@@ -306,3 +306,16 @@ body.home{height:100dvh;overflow:hidden}
   .head-tools{margin-left:12px}
   .select-box::after{top:auto;bottom:17px;transform:rotate(45deg)}
 }
+
+/* 대표 한 편은 썸네일, 나머지는 텍스트 목록 */
+.lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--gut);align-items:start;padding-bottom:clamp(64px,9vw,120px)}
+.lead-feature{grid-column:1/5}
+.lead-list{grid-column:5/13;border-top:1px solid var(--line)}
+.row-link{display:grid;grid-template-columns:6.5rem minmax(0,3fr) minmax(0,2fr) 7.5rem;gap:2px var(--gut);align-items:baseline;padding-block:13px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6;letter-spacing:.02em}
+.r-date{color:var(--ink-3);font-variant-numeric:tabular-nums;text-transform:uppercase}
+.r-title{color:var(--ink);text-wrap:pretty}
+.r-sub{color:var(--ink-2)}
+.r-cat{color:var(--ink-3);text-align:right;text-transform:uppercase;white-space:nowrap}
+a.row-link:hover .r-title{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+@media (max-width:1100px){.lead-feature{grid-column:1/6}.lead-list{grid-column:6/13}.row-link{grid-template-columns:minmax(0,1fr) auto}.r-date{grid-column:1/-1}.r-sub{grid-column:1/-1}.r-title{grid-column:1}.r-cat{grid-column:2;grid-row:2}}
+@media (max-width:760px){.lead{row-gap:36px}.lead-feature,.lead-list{grid-column:1/-1}.row-link{font-size:14px;padding-block:14px}}

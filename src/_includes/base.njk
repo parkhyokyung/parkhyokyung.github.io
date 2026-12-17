@@ -117,7 +117,7 @@
   /* 글 분류 드롭다운 (글 목록 페이지) */
   var sel=document.getElementById('cat');
   if(sel){
-    var cells=document.querySelectorAll('.cell');
+    var cells=document.querySelectorAll('.cell,.item');
     var apply=function(f){
       sel.value=f;
       cells.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat')===f)});

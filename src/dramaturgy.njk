@@ -10,18 +10,25 @@ description: 박효경이 상주 드라마터그로 함께한 성북동비둘기
     <p class="page-note">성북동비둘기 상주 드라마터그 2024.12–</p>
   </header>
 
-  <ul class="grid wrap-wide">
-  {%- for p in productions %}
-    <li class="cell">
-      <a class="cell-link" href="{{ p.link }}" target="_blank" rel="noopener">
-        <p class="cell-label"><span class="t">{{ p.title }}</span><span class="c">{{ p.date }} ↗</span></p>
-        {%- if p.image %}
-        <div class="cell-media"><img src="{{ p.image }}" alt="{{ p.alt or '' }}" loading="lazy"></div>
-        {%- else %}
-        <div class="cell-media text"><span>{{ p.date }}</span><span>성북동비둘기<br>{{ p.venue }}</span></div>
-        {%- endif %}
+  {%- set f = productions[0] %}
+  <div class="lead wrap-wide">
+    <div class="lead-feature cell">
+      <a class="cell-link" href="{{ f.link }}" target="_blank" rel="noopener">
+        <p class="cell-label"><span class="t">{{ f.title }}</span><span class="c">{{ f.date }} ↗</span></p>
+        <div class="cell-media"><img src="{{ f.image }}" alt="{{ f.alt or '' }}"></div>
       </a>
-    </li>
-  {%- endfor %}
-  </ul>
+    </div>
+    <ul class="lead-list rowlinks">
+    {%- for p in productions %}{% if not loop.first %}
+      <li class="item">
+        <a class="row-link" href="{{ p.link }}" target="_blank" rel="noopener">
+          <time class="r-date">{{ p.date }}</time>
+          <span class="r-title">{{ p.title }}</span>
+          <span class="r-sub">{{ p.venue }}</span>
+          <span class="r-cat">성북동비둘기 ↗</span>
+        </a>
+      </li>
+    {%- endif %}{% endfor %}
+    </ul>
+  </div>
 </main>

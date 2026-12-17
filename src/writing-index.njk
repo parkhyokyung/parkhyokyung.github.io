@@ -21,22 +21,33 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
     </div>
   </header>
 
-  <ul class="grid wrap-wide">
-  {%- for item in all %}
-  {%- set href = item.url if item.data.hasPage else item.data.link %}
-    <li class="cell" data-cat="{{ item.data.category }}">
-      <{{ 'a' if href else 'div' }} class="cell-link"{% if href %} href="{{ href }}"{% if not item.data.hasPage %} target="_blank" rel="noopener"{% endif %}{% endif %}>
-        <p class="cell-label"><span class="t">{{ item.data.title }}</span><span class="c">{{ item.data.category | catLabel }}{% if href and not item.data.hasPage %} ↗{% endif %}</span></p>
-        {%- if item.data.image %}
-        <div class="cell-media"><img src="{{ item.data.image }}" alt="{{ item.data.image_alt or '' }}" loading="lazy"></div>
+  {%- set feat = null -%}
+  {%- for it in all -%}{%- if not feat and it.data.featured -%}{%- set feat = it -%}{%- endif -%}{%- endfor -%}
+  {%- if not feat -%}{%- set feat = all[0] -%}{%- endif -%}
+  {%- set fhref = feat.url if feat.data.hasPage else feat.data.link %}
+  <div class="lead wrap-wide">
+    <div class="lead-feature cell" data-cat="{{ feat.data.category }}">
+      <a class="cell-link" href="{{ fhref }}"{% if not feat.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
+        <p class="cell-label"><span class="t">{{ feat.data.title }}</span><span class="c">{{ feat.data.category | catLabel }}{% if not feat.data.hasPage %} ↗{% endif %}</span></p>
+        {%- if feat.data.image %}
+        <div class="cell-media"><img src="{{ feat.data.image }}" alt="{{ feat.data.image_alt or '' }}"></div>
         {%- else %}
-        <div class="cell-media text">
-          <span><time datetime="{{ item.date | iso }}">{{ item.date | dot }}</time></span>
-          <span>{%- for sl in item.data | subline %}{{ sl }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span>
-        </div>
+        <div class="cell-media text"><span>{{ feat.date | dot }}</span><span>{%- for sl in feat.data | subline %}{{ sl }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span></div>
         {%- endif %}
-      </{{ 'a' if href else 'div' }}>
-    </li>
-  {%- endfor %}
-  </ul>
+      </a>
+    </div>
+    <ul class="lead-list rowlinks">
+    {%- for item in all %}{% if item.page.inputPath != feat.page.inputPath %}
+    {%- set href = item.url if item.data.hasPage else item.data.link %}
+      <li class="item" data-cat="{{ item.data.category }}">
+        <{{ 'a' if href else 'div' }} class="row-link"{% if href %} href="{{ href }}"{% if not item.data.hasPage %} target="_blank" rel="noopener"{% endif %}{% endif %}>
+          <time class="r-date" datetime="{{ item.date | iso }}">{{ item.date | dot }}</time>
+          <span class="r-title">{{ item.data.title }}</span>
+          <span class="r-sub">{%- for sl in item.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
+          <span class="r-cat">{{ item.data.category | catLabel }}{% if href and not item.data.hasPage %} ↗{% endif %}</span>
+        </{{ 'a' if href else 'div' }}>
+      </li>
+    {%- endif %}{% endfor %}
+    </ul>
+  </div>
 </main>
