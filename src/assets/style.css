@@ -706,7 +706,7 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .about-contact{grid-column:1/4;grid-row:2}
   .about-contact p + p{margin-top:12px}
   .about-bio{grid-column:4/9;grid-row:1;max-width:600px}
-  .about .rule{margin:48px 0 72px}
+  .about .rule,.cv .rule{margin:48px 0 72px}
 
   /* CV: About과 같은 배치. 사진은 원래 비율로 작게 */
   .cv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-content:start;width:100%}
@@ -714,8 +714,7 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .cv-head{display:contents}
   .cv h1{grid-column:1/-1}
   .cv-lede{grid-column:4/9;grid-row:2;max-width:600px;margin-top:142px}
-  .cv-updated{grid-column:4/9;grid-row:3;margin-top:16px}
-  .cv .cover{grid-column:1/4;grid-row:2/span 3;margin:142px 0 72px}
+  .cv .cover{grid-column:1/4;grid-row:2;margin:142px 0 0}
   .cv .cover img{width:100%;height:auto;max-height:none;aspect-ratio:auto;background:none}
 
   /* 글 페이지 */
@@ -737,4 +736,31 @@ main.wrap-wide{width:100%}
 @media (min-width:761px) and (max-width:860px){
   .about .page-title{margin-top:0}
   .pager{padding-bottom:64px}
+}
+
+/* About과 CV의 이력. PC에서는 한 항목이 한 줄: 연도, 제목 | 내용 */
+.cv .sec h2,.about .sec h2{font-weight:500}
+.cv .rowlist em{font-style:normal}
+.rowlist a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.cv .cover figcaption{font-size:12px}
+@media (min-width:861px){
+  .rowlist li{display:block;position:relative;max-width:1000px;padding:8px 0 8px 112px}
+  .rowlist .when{position:absolute;left:0}
+  .rowlist li > span:nth-child(2):not(:last-child)::after{content:"|";margin:0 8px;color:var(--ink-3)}
+  .sec{padding-bottom:64px}
+  .sec h2{margin-bottom:10px}
+  .cv .rowlist,.about .rowlist{margin:0}
+}
+/* 좁은 PC 폭(태블릿, 휴대폰의 데스크톱 보기)은 위 여백을 줄인다. 레퍼런스와 같다 */
+@media (min-width:761px) and (max-width:1199px){
+  .page-head{padding-top:12px;margin-bottom:120px}
+  .about,.cv{padding-top:34px}
+  .about-top,.cv-lede{margin-top:120px}
+  .cv .cover{margin-top:120px}
+  .post{padding-top:34px}
+}
+@media (min-width:761px){
+  .about-bio,.cv-lede{grid-column:4/11}
+  .cv .cover figcaption{white-space:nowrap}
+  .cv-lede em,.cv .cover em{font-style:normal}
 }
