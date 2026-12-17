@@ -4,35 +4,39 @@ layout: base.njk
 {%- set shareUrl = site.url + page.url -%}
 {%- set dek = subtitle or work -%}
 <main class="article">
-  <header class="detail-head wrap-wide">
-    <h1>{{ title }}</h1>
-    <div class="d-meta">
-      <p>{{ category | catLabel }}</p>
-      <p><time datetime="{{ page.date | iso }}">{{ page.date | dot }}</time></p>
-      <p><button class="share-open" type="button" aria-haspopup="dialog" aria-controls="share">Share</button></p>
-    </div>
-    <div class="d-desc">
-      {%- if dek %}<p>{{ dek }}</p>{% endif %}
-      {%- if source and source != dek %}<p>{{ source }}</p>{% endif %}
-      {%- if seen %}<p>관람 <time datetime="{{ seen | iso }}">{{ seen | dot }}</time></p>{% endif %}
-    </div>
-  </header>
+  <div class="post wrap-wide{% if not image %} no-cover{% endif %}">
+    <header class="post-head">
+      <h1>{{ title }}</h1>
+      <p class="post-cat">{{ category | catLabel }}</p>
+      {%- if dek %}
+      <p class="post-dek">{{ dek }}</p>
+      {%- endif %}
+    </header>
 
-  {% if image %}
-  <figure class="cover wrap-wide">
-    <img src="{{ image }}" alt="{{ image_alt or '' }}"{% if image_w %} width="{{ image_w }}" height="{{ image_h }}"{% endif %}>
-    {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
-  </figure>
-  {% endif %}
+    {% if image %}
+    <figure class="cover">
+      <img src="{{ image }}" alt="{{ image_alt or '' }}"{% if image_w %} width="{{ image_w }}" height="{{ image_h }}"{% endif %}>
+      {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
 
-  <div class="detail-body wrap-wide">
-    <div class="prose-wrap">
+    <dl class="post-info">
+      <div><dt>Date</dt><dd><time datetime="{{ page.date | iso }}">{{ page.date | dot }}</time></dd></div>
+      {%- if source and source != dek %}
+      <div><dt>Published</dt><dd>{{ source }}</dd></div>
+      {%- endif %}
+      {%- if seen %}
+      <div><dt>Seen</dt><dd><time datetime="{{ seen | iso }}">{{ seen | dot }}</time></dd></div>
+      {%- endif %}
+    </dl>
+
+    <div class="post-body">
       <div class="prose">
 {{ content | safe }}
       </div>
       <div class="endnote">
         {% if info %}<p class="artinfo">{{ info | nl2br | safe }}</p>{% endif %}
-        {% if link %}<p class="endlink"><a class="text-btn" href="{{ link }}" target="_blank" rel="noopener">원문 보기 ↗</a></p>{% endif %}
+        <p class="endlink">{% if link %}<a class="text-btn" href="{{ link }}" target="_blank" rel="noopener">원문 보기 ↗</a>{% endif %}<button class="share-open" type="button" aria-haspopup="dialog" aria-controls="share">Share</button></p>
       </div>
     </div>
   </div>
@@ -84,7 +88,7 @@ layout: base.njk
   var dlg=document.getElementById('share'); if(!dlg) return;
   var open=document.querySelector('.share-open'), x=dlg.querySelector('.share-x');
   var copy=dlg.querySelector('.share-copy'), more=dlg.querySelector('.share-more');
-  var url=copy.getAttribute('data-url'), title=document.querySelector('.detail-head h1').textContent;
+  var url=copy.getAttribute('data-url'), title=document.querySelector('.post-head h1').textContent;
   function show(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }
   function hide(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   open.addEventListener('click', show);

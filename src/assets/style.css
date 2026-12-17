@@ -171,8 +171,6 @@ body.home{height:100dvh;overflow:hidden}
 .cell-media.text{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.4vw,20px);background:var(--tile);font-family:var(--kr);font-size:11.5px;line-height:1.75;letter-spacing:.03em;color:var(--ink-2)}
 
 /* work / article detail */
-.detail-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px var(--gut);padding-block:clamp(28px,5vw,64px) clamp(28px,4.5vw,56px)}
-.detail-head h1{grid-column:1/6;font-family:var(--kr);font-size:clamp(20px,2.1vw,30px);font-weight:600;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .d-meta{grid-column:6/9}
 .d-desc{grid-column:9/13}
 .d-meta,.d-desc{font-family:var(--kr);font-size:13px;line-height:1.75;letter-spacing:.02em}
@@ -552,8 +550,6 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
   .head-row{gap:0}
 }
 /* 글 상세 */
-.detail-head{padding-top:58px;padding-bottom:clamp(36px,5vw,56px)}
-.detail-head h1{font-size:30px;font-weight:600;line-height:1.25;letter-spacing:-.05em}
 .d-meta,.d-desc,.d-meta *,.d-desc *,.share-open,.artinfo,.text-btn,.cover figcaption{font-size:14px;line-height:1.4;letter-spacing:-.05em}
 .d-desc p + p{margin-top:0}
 .cover figcaption{margin-top:10px;color:var(--ink-3)}
@@ -606,14 +602,13 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
    큰 글자는 17px 하나, 나머지는 14px. 제목은 소개글과 같은 높이에서 시작하고
    제목 아래와 하단 정보 위는 100px, 사진 사이는 10px */
 @media (max-width:760px){
-  .page-title,body:has(.cv-lede) h1,.detail-head h1{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.04em}
-  .sec h2,.cv .band-side h2,.cv .band-side .kicker,.prose h2{font-size:14px}
+  .page-title,body:has(.cv-lede) h1{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.04em}
+  .sec h2,.cv .band-side h2,.cv .band-side .kicker{font-size:14px}
   .page-head{padding-block:58px 0;margin-bottom:100px}
   .page-head .page-title{line-height:40px}
   .about,.cv{padding-top:92px}
   .about .page-title,.cv-head,.cv h1{margin:0;padding-top:0}
   .about-top,.cv-lede{margin-top:100px}
-  .detail-head{padding-top:92px}
   .lead{row-gap:40px;padding-bottom:0}
   .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 10px}
   .works .cell-label{grid-template-columns:minmax(0,1fr)}
@@ -637,3 +632,48 @@ body:has(.cv-lede) h1,.page-title{font-size:30px;font-weight:600;line-height:1.2
 /* 디자인 출처는 부제와 같은 연한 회색 */
 .foot-right p+p a{color:var(--ink-3)}
 .foot-right p+p a:hover{color:var(--ink)}
+
+/* 글 페이지. 제목 위에는 제목, 분류, 작품만. 날짜와 실린 곳은 사진 아래.
+   PC는 왼쪽 사진, 오른쪽 글. 휴대폰은 제목, 사진, 정보, 본문 순 */
+.post{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start;padding-top:58px}
+.post-head,.post-info,.post-body{grid-column:6/12;min-width:0}
+.post .cover{grid-column:1/5;grid-row:1/span 3;position:sticky;top:90px;margin:0}
+.post .cover img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 170px);aspect-ratio:auto;background:none}
+.post-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline}
+.post-head h1{font-size:24px;font-weight:500;line-height:1.4;letter-spacing:-.04em;text-wrap:balance}
+.post-cat,.post-dek{font-size:14px;line-height:1.4;letter-spacing:-.05em;color:var(--ink-3)}
+.post-dek{grid-column:1/-1}
+.post-info{margin-top:40px;font-size:14px;line-height:1.4;letter-spacing:-.05em}
+.post-info div{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:16px}
+.post-info div + div{margin-top:8px}
+.post-info dt{text-transform:uppercase}
+.post-info dd{color:var(--ink-3)}
+.post-body{margin-top:72px}
+.post .prose{max-width:640px}
+.post .prose,.post .prose p{font-size:16px;line-height:1.85;letter-spacing:-.025em}
+.post .prose p{margin:0 0 1.6em}
+.post .prose h2{margin:64px 0 20px;font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-.04em}
+.post .prose > :first-child{margin-top:0}
+.post .prose > :last-child{margin-bottom:0}
+.post .prose blockquote{margin:40px 0}
+.post .prose blockquote p,.post .prose blockquote p + p{margin-bottom:0;font-size:14px;line-height:1.8}
+.post .endnote{max-width:640px;margin-top:72px;padding-top:0;border-top:0}
+.post .artinfo{margin-bottom:24px;line-height:1.6}
+.post .endlink{display:flex;gap:20px;margin:0}
+.post .share-open{font-weight:500;color:var(--ink)}
+.post .share-open:hover{color:var(--ink-3)}
+.post .text-btn{border:0;padding:0;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+@media (max-width:860px){
+  .post{display:block;padding-top:92px}
+  .post-head h1{font-size:17px;line-height:1.35}
+  .post-head{gap:2px 16px}
+  .post .cover{position:static;margin-top:32px}
+  .post .cover img{width:100%;max-height:none}
+  .post-info{margin-top:40px}
+  .post-body{margin-top:64px}
+  .post .prose,.post .prose p{font-size:15px}
+  .post .prose,.post .endnote{max-width:none}
+  .pager{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;padding-block:80px 0}
+  .p-prev{grid-column:1;grid-row:1}.p-next{grid-column:2;grid-row:1;text-align:right}.p-all{grid-column:1/-1;grid-row:2}
+}
+.post .prose blockquote p + p{margin-top:16px}
