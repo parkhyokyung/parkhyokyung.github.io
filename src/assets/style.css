@@ -1037,3 +1037,6 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
   .home .statement{padding-block:94px 72px}
   .home .home-recent{margin-top:auto}
 }
+/* About 연락처: 이름표와 값은 붙이고, 묶음 사이는 띄운다 */
+.about .about-contact .lab + p{margin-top:2px}
+.about .about-contact p + .lab{margin-top:22px}
