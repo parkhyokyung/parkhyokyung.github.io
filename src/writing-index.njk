@@ -14,7 +14,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
   {%- for it in all -%}{%- if not feat and it.data.featured -%}{%- set feat = it -%}{%- endif -%}{%- endfor -%}
   {%- if not feat -%}{%- set feat = all[0] -%}{%- endif -%}
   {%- set fhref = feat.url if feat.data.hasPage else feat.data.link %}
-  <section class="wsec w-feature cell" data-cat="{{ feat.data.category }}">
+  <section class="wsec w-feature cell {{ 'p' if feat.data.image_h > feat.data.image_w else 'l' }}" data-cat="{{ feat.data.category }}">
     <a class="w-feat-link" href="{{ fhref }}"{% if not feat.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
       {%- if feat.data.image %}
       <div class="w-feat-media"><img src="{{ feat.data.image }}" alt="{{ feat.data.image_alt or '' }}"></div>

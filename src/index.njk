@@ -8,17 +8,21 @@ bodyClass: home
     <h1><b>박효경.</b> 극장 다니는 사람. 좋은 글은 좋은 사람이 쓸 수 있다고 믿는다.</h1>
   </section>
 
-  <section class="strip" aria-label="사진">
-    <div class="strip-track">
-{%- set pics = collections.writing | hasImage -%}
-{%- for round in [1, 2] %}
-{%- for item in pics %}
-{%- set href = item.url if item.data.hasPage else item.data.link %}
-      <a class="strip-item" href="{{ href or '/writing/' }}"{% if not item.data.hasPage and item.data.link %} target="_blank" rel="noopener"{% endif %}{% if round == 2 %} aria-hidden="true" tabindex="-1"{% endif %} aria-label="{{ item.data.title }}">
-        <img src="{{ item.data.image }}" alt="{% if round == 1 %}{{ item.data.image_alt or '' }}{% endif %}"{% if item.data.image_w %} width="{{ item.data.image_w }}" height="{{ item.data.image_h }}"{% endif %}{% if round == 1 and loop.index > 4 %} loading="lazy"{% endif %}>
-      </a>
-{%- endfor %}
-{%- endfor %}
+  <section class="writing home-recent" aria-label="최근 글">
+    <div class="wsec w-list">
+      <ul class="wrows">
+      {%- for item in collections.writing | head(5) %}
+      {%- set href = item.url if item.data.hasPage else item.data.link %}
+        <li class="item">
+          <{{ 'a' if href else 'div' }} class="w-row"{% if href %} href="{{ href }}"{% if not item.data.hasPage %} target="_blank" rel="noopener"{% endif %}{% endif %}>
+            <time class="w-date" datetime="{{ item.date | iso }}">{{ item.date | dot }}</time>
+            <span class="w-main"><span class="w-title">{{ item.data.title }}</span><span class="w-sub">{%- for sl in item.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</span></span>
+            <span class="w-cat">{{ item.data.category | catLabel }}</span>
+          </{{ 'a' if href else 'div' }}>
+        </li>
+      {%- endfor %}
+      </ul>
+      <p class="home-all"><a href="/writing/">All Writing</a></p>
     </div>
   </section>
 </main>

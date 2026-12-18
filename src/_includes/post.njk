@@ -4,7 +4,7 @@ layout: base.njk
 {%- set shareUrl = site.url + page.url -%}
 {%- set dek = subtitle or work -%}
 <main class="article">
-  <div class="post wrap-wide{% if not image %} no-cover{% endif %}">
+  <div class="post wrap-wide{% if not image %} no-cover{% elif image_h > image_w %} cover-p{% endif %}">
     <header class="post-head">
       <h1>{{ title }}</h1>
       <p class="post-cat">{{ category | catLabel }}</p>

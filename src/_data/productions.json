@@ -1,9 +1,72 @@
 [
-  {"title": "〈오더옐로우 Oh THe yELLOw〉", "date": "2026.12", "venue": "서울연극창작센터 서울씨어터 202", "link": "https://www.beedoolkeetheatre.com/ko/productions/oh-the-yellow-2026", "image": "/assets/images/ohtheyellow.jpg", "alt": "어두운 무대, 사다리 위에 올라선 사람과 그 아래 트렌치코트와 모자 차림으로 양팔을 벌린 사람이 함께 비춰진다."},
-  {"title": "〈걸리버스 3〉", "date": "2026.04", "venue": "대학로예술극장 대극장", "link": "https://www.beedoolkeetheatre.com/ko/productions/gulliverse-3", "image": "/assets/images/dramaturg.jpg", "alt": "하늘색 셔츠를 입은 남자가 한 팔을 높이 들고 검은 옷을 입은 여자의 손을 잡은 채 무대를 가로질러 달린다. 뒤로 검은 옷의 배우들이 움직인다.", "pos": "28% 50%"},
-  {"title": "〈빨간 피 터지는 고백〉", "date": "2025.12", "venue": "뚝섬플레이스", "link": "https://www.beedoolkeetheatre.com/ko/productions/the-red-peter-confession", "image": "/assets/images/redpeter.jpg", "alt": "원숭이 가면을 이마까지 밀어 올린 남자가 한 손으로 가면의 입을 쥐고 고개를 숙이고 있다. 목에 붉은 스카프를 둘렀다."},
-  {"title": "〈The Lover 정부〉", "date": "2025.10", "venue": "뚝섬플레이스", "link": "https://www.beedoolkeetheatre.com/ko/productions/the-lover", "image": "/assets/images/thelover.jpg", "alt": "흰 셔츠를 입은 남자가 붉은 넥타이를 매만지며 옆을 보고, 뒤에서 금빛 곱슬머리에 검은 드레스를 입은 여자가 바라본다.", "pos": "54% 50%"},
-  {"title": "〈알바의집, 배로나르다〉", "date": "2025.08", "venue": "성수아트홀", "link": "https://www.beedoolkeetheatre.com/ko/productions/the-house-of-alba-(2025)", "image": "/assets/images/alba-2025.jpg", "alt": "검은 무대 바닥에 앉은 여자가 고개를 들고 있고, 옆에 커다란 판다 머리 탈이 놓여 있다. 뒤쪽 어둠 속에는 흰 가면을 쓰고 턱시도를 입은 인물이 의자에 앉아 있다."},
-  {"title": "〈호러이쇼 Horror Is Show〉", "date": "2025.06", "venue": "성수아트홀", "link": "https://www.beedoolkeetheatre.com/ko/productions/horror-is-show", "image": "/assets/images/horror-2025.jpg", "alt": "〈호러이쇼 Horror Is Show〉 공연 사진"},
-  {"title": "〈걸리버스 2〉", "date": "2025.03", "venue": "대학로예술극장 대극장", "link": "https://www.beedoolkeetheatre.com/ko/productions/gullivers-2", "image": "/assets/images/gullivers2.jpg", "alt": "사다리 꼭대기에서 두 손이 보름달을 받쳐 들고 있고, 오른쪽에서 검은 옷을 입은 사람이 낮은 사다리 옆에 서서 손을 내민다.", "pos": "74% 50%"}
+ {
+  "title": "〈오더옐로우 Oh THe yELLOw〉",
+  "date": "2026.12",
+  "venue": "서울연극창작센터 서울씨어터 202",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/oh-the-yellow-2026",
+  "image": "/assets/images/ohtheyellow.jpg",
+  "alt": "어두운 무대, 사다리 위에 올라선 사람과 그 아래 트렌치코트와 모자 차림으로 양팔을 벌린 사람이 함께 비춰진다.",
+  "w": 1075,
+  "h": 683
+ },
+ {
+  "title": "〈걸리버스 3〉",
+  "date": "2026.04",
+  "venue": "대학로예술극장 대극장",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/gulliverse-3",
+  "image": "/assets/images/dramaturg.jpg",
+  "alt": "하늘색 셔츠를 입은 남자가 한 팔을 높이 들고 검은 옷을 입은 여자의 손을 잡은 채 무대를 가로질러 달린다. 뒤로 검은 옷의 배우들이 움직인다.",
+  "w": 857,
+  "h": 566
+ },
+ {
+  "title": "〈빨간 피 터지는 고백〉",
+  "date": "2025.12",
+  "venue": "뚝섬플레이스",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/the-red-peter-confession",
+  "image": "/assets/images/redpeter.jpg",
+  "alt": "원숭이 가면을 이마까지 밀어 올린 남자가 한 손으로 가면의 입을 쥐고 고개를 숙이고 있다. 목에 붉은 스카프를 둘렀다.",
+  "w": 800,
+  "h": 1200
+ },
+ {
+  "title": "〈The Lover 정부〉",
+  "date": "2025.10",
+  "venue": "뚝섬플레이스",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/the-lover",
+  "image": "/assets/images/thelover.jpg",
+  "alt": "흰 셔츠를 입은 남자가 붉은 넥타이를 매만지며 옆을 보고, 뒤에서 금빛 곱슬머리에 검은 드레스를 입은 여자가 바라본다.",
+  "w": 1200,
+  "h": 674
+ },
+ {
+  "title": "〈알바의집, 배로나르다〉",
+  "date": "2025.08",
+  "venue": "성수아트홀",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/the-house-of-alba-(2025)",
+  "image": "/assets/images/alba-2025.jpg",
+  "alt": "검은 무대 바닥에 앉은 여자가 고개를 들고 있고, 옆에 커다란 판다 머리 탈이 놓여 있다. 뒤쪽 어둠 속에는 흰 가면을 쓰고 턱시도를 입은 인물이 의자에 앉아 있다.",
+  "w": 960,
+  "h": 1440
+ },
+ {
+  "title": "〈호러이쇼 Horror Is Show〉",
+  "date": "2025.06",
+  "venue": "성수아트홀",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/horror-is-show",
+  "image": "/assets/images/horror-2025.jpg",
+  "alt": "〈호러이쇼 Horror Is Show〉 공연 사진",
+  "w": 973,
+  "h": 1440
+ },
+ {
+  "title": "〈걸리버스 2〉",
+  "date": "2025.03",
+  "venue": "대학로예술극장 대극장",
+  "link": "https://www.beedoolkeetheatre.com/ko/productions/gullivers-2",
+  "image": "/assets/images/gullivers2.jpg",
+  "alt": "검은 옷의 배우들이 무대 위에서 한쪽 다리를 길게 뻗고 양손을 허리에 얹은 채 객석을 향해 웃는다. 하늘색과 붉은색 야구 셔츠를 입은 두 사람이 섞여 있다.",
+  "w": 1800,
+  "h": 1201
+ }
 ]
