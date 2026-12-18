@@ -8,6 +8,7 @@ source: "『〈걸리버스 3〉 프로그램』"
 image: "/assets/images/kimhyeontak.jpg"
 image_w: 1600
 image_h: 900
+caption: "ⓒ안수빈."
 image_alt: "객석에서 바라본 빈 대극장 무대. 천장에서 내려온 줄과 조명기가 빼곡하고, 무대 앞에 모자를 쓴 사람이 서서 무대를 바라보고 있다."
 ---
 
