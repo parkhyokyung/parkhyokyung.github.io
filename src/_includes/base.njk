@@ -47,33 +47,10 @@
       <a href="/dramaturgy/"{% if page.url == '/dramaturgy/' %} aria-current="page"{% endif %}>Dramaturgy</a>
       <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
-    <div class="head-tools">
-      <button class="icon-btn" type="button" id="btn-search" aria-expanded="false" aria-controls="panel" aria-label="검색">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="panel" id="panel" hidden data-mode="menu">
-    <div class="wrap-wide">
-      <div class="panel-search">
-      <label class="search-field">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
-        <input type="search" id="q" placeholder="글 제목으로 검색" autocomplete="off" aria-label="글 검색">
-      </label>
-      <ul class="results" id="results" hidden></ul>
-      <p class="no-hit" id="no-hit" hidden>찾는 글이 없습니다.</p>
-      </div>
-      <nav class="panel-nav" aria-label="메뉴">
-        <a href="/writing/">Writing</a>
-        <a href="/dramaturgy/">Dramaturgy</a>
-      </nav>
-    </div>
   </div>
 </header>
 
-<script id="search-data" type="application/json">[
-{%- for item in collections.writing %}{% if not loop.first %},{% endif %}{"t":{{ item.data.title | dump | safe }},"u":{{ (item.url if item.data.hasPage else (item.data.link or "/writing/")) | dump | safe }},"c":{{ (item.data.category | catLabel) | dump | safe }},"w":{{ (item.data.work or "") | dump | safe }},"y":"{{ item.date | year }}"}{% endfor %}
-]</script>
+
 
 {{ content | safe }}
 
@@ -120,9 +97,11 @@
     var cells=document.querySelectorAll('.cell,.item');
     var items=document.querySelectorAll('.item');
     var nav=document.getElementById('pages');
-    var PER=10, cur='all', page=1;
+    var PER=10, cur='all', page=1, term='';
+    var wq=document.getElementById('wq');
     var paginate=function(){
-      var vis=[].filter.call(items,function(c){return cur==='all'||c.getAttribute('data-cat')===cur});
+      var vis=[].filter.call(items,function(c){return (cur==='all'||c.getAttribute('data-cat')===cur)&&(!term||(c.getAttribute('data-q')||'').indexOf(term)>-1)});
+      var empty=document.getElementById('w-empty'); if(empty) empty.hidden=vis.length>0||!term;
       var total=Math.max(1,Math.ceil(vis.length/PER));
       if(page>total) page=total;
       items.forEach(function(c){c.hidden=true});
@@ -145,54 +124,16 @@
     var apply=function(f){
       sel.value=f; cur=f; page=1;
       var feat=document.querySelector('.cell');
-      if(feat) feat.hidden=!(f==='all'||feat.getAttribute('data-cat')===f);
+      if(feat) feat.hidden=!(f==='all'||feat.getAttribute('data-cat')===f)||!!term;
       paginate();
       try{history.replaceState(null,'', f==='all' ? location.pathname : '#'+f)}catch(e){}
     };
     sel.addEventListener('change', function(){apply(sel.value)});
+    if(wq) wq.addEventListener('input', function(){term=wq.value.trim().toLowerCase();apply(cur)});
     var h=location.hash.replace('#','');
     apply(['criticism','brief','programme','academic','roundtable'].indexOf(h)>-1 ? h : 'all');
   }
 
-  /* 펼침 메뉴와 검색 */
-  var panel=document.getElementById('panel'), q=document.getElementById('q');
-  var bs=document.getElementById('btn-search'), bm=document.getElementById('btn-menu');
-  var out=document.getElementById('results'), nohit=document.getElementById('no-hit');
-  if(!panel) return;
-  var data=[];
-  try{data=JSON.parse(document.getElementById('search-data').textContent)}catch(e){}
-
-  function render(term){
-    if(!out) return;
-    term=(term||'').trim().toLowerCase();
-    if(!term){ out.hidden=true; out.innerHTML=''; nohit.hidden=true; return; }
-    var hits=data.filter(function(d){
-      return (d.t+' '+d.w+' '+d.c+' '+d.y).toLowerCase().indexOf(term)>-1;
-    }).slice(0,8);
-    out.innerHTML=hits.map(function(d){
-      var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
-      return '<li><a href="'+esc(d.u)+'"><span class="r-meta">'+esc(d.y)+' · '+esc(d.c)+'</span><span class="r-title">'+esc(d.t)+'</span></a></li>';
-    }).join('');
-    out.hidden=hits.length===0;
-    nohit.hidden=hits.length>0;
-  }
-  function setOpen(open, mode){
-    panel.hidden=!open;
-    if(open) panel.setAttribute('data-mode', mode);
-    if(bs) bs.setAttribute('aria-expanded', (open && mode==='search')?'true':'false');
-    if(bm) bm.setAttribute('aria-expanded', (open && mode==='menu')?'true':'false');
-    if(open && mode==='search' && q) q.focus();
-    if(!open){ if(q) q.value=''; render(''); }
-  }
-  function toggle(mode){
-    var same = !panel.hidden && panel.getAttribute('data-mode')===mode;
-    setOpen(!same, mode);
-  }
-  if(bs) bs.addEventListener('click', function(){ toggle('search') });
-  if(bm) bm.addEventListener('click', function(){ toggle('menu') });
-  if(q) q.addEventListener('input', function(){ render(q.value) });
-  panel.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false,'menu') });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !panel.hidden) setOpen(false,'menu') });
 })();
 </script>
 

@@ -1044,3 +1044,12 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
 .writing .select span{display:block;font-size:14px;line-height:17px;font-weight:400;letter-spacing:-.05em;color:var(--ink)}
 /* 사진 캡션 12px에서 11px로 */
 .cover figcaption,.post .cover figcaption,.cv .cover figcaption,.cv-photo figcaption,main.article .post .cover figcaption{font-size:11px;line-height:1.4}
+/* Writing 검색: 분류 선택창과 같은 줄 오른쪽 끝 */
+.writing .w-filter{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.writing .w-search{align-items:flex-start}
+.writing .w-search input{box-sizing:border-box;width:180px;min-width:0;height:40px;padding:0 12px;border:0;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);background-color:rgba(186,186,186,.14);outline:0;-webkit-appearance:none;appearance:none}
+.writing .w-search input::placeholder{color:var(--ink-3)}
+.writing .w-search input:focus{box-shadow:0 0 0 1px #0099ff}
+.writing .w-empty{margin:20px 0 0;color:var(--ink-3);font-size:14px}
+@media (min-width:761px){.writing .w-search input{width:260px}}
+@media (max-width:760px){.writing .w-filter .select{flex:1 1 0;min-width:0}.writing .w-filter .select select,.writing .w-search input{width:100%;min-width:0}}
