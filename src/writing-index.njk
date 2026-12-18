@@ -38,10 +38,12 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
         {%- endfor %}
       </select>
     </label>
-    <label class="select w-search">
-      <span>Search</span>
-      <input type="search" id="wq" placeholder="글 제목으로 검색" autocomplete="off" aria-label="글 검색">
-    </label>
+    <div class="w-search">
+      <input type="search" id="wq" placeholder="글 제목으로 검색" autocomplete="off" aria-label="글 검색" hidden>
+      <button class="icon-btn" type="button" id="wq-btn" aria-label="검색" aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+      </button>
+    </div>
   </div>
 
   <div class="wsec w-list">

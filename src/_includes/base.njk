@@ -129,6 +129,14 @@
       try{history.replaceState(null,'', f==='all' ? location.pathname : '#'+f)}catch(e){}
     };
     sel.addEventListener('change', function(){apply(sel.value)});
+    var wb=document.getElementById('wq-btn'), fl=document.querySelector('.w-filter');
+    var openQ=function(on){
+      if(!wq||!wb) return;
+      wq.hidden=!on; wb.setAttribute('aria-expanded',on?'true':'false'); fl.classList.toggle('searching',on);
+      if(on) wq.focus(); else if(wq.value){wq.value='';term='';apply(cur)}
+    };
+    if(wb) wb.addEventListener('click',function(){openQ(wq.hidden)});
+    if(wq) wq.addEventListener('keydown',function(e){if(e.key==='Escape') openQ(false)});
     if(wq) wq.addEventListener('input', function(){term=wq.value.trim().toLowerCase();apply(cur)});
     var h=location.hash.replace('#','');
     apply(['criticism','brief','programme','academic','roundtable'].indexOf(h)>-1 ? h : 'all');
