@@ -730,7 +730,6 @@ main.wrap-wide{width:100%}
 
 /* About과 CV의 이력. PC에서는 한 항목이 한 줄: 연도, 제목 | 내용 */
 .cv .sec h2,.about .sec h2{font-weight:500}
-.cv .rowlist em{font-style:normal}
 .rowlist a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .cv .cover figcaption{font-size:12px}
 @media (min-width:861px){
@@ -752,7 +751,6 @@ main.wrap-wide{width:100%}
 @media (min-width:761px){
   .about-bio,.cv-lede{grid-column:4/11}
   .cv .cover figcaption{white-space:nowrap}
-  .cv-lede em,.cv .cover em{font-style:normal}
 }
 
 /* PC 글자 크기. 한곳에서 관리한다: 기본 --f, 메뉴 --f-s, 하단 정보와 사진 설명 --f-xs */
