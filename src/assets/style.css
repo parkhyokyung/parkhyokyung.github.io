@@ -1100,3 +1100,8 @@ html body main.article .post .post-body p,html body main.article .post .post-bod
 html body main.article .post .post-body blockquote p{font-size:15px!important;line-height:1.7!important}
 /* 세로 사진 글: 본문 첫 글자 윗선을 사진 윗선에 맞춘다 */
 @media (min-width:761px){html body main.article .post.cover-p .post-body{margin-top:48px}}
+/* 글 상세: 세로 사진은 스크롤을 따라 고정, 가로 사진 아래 본문은 간격을 줄인다 */
+@media (min-width:761px){
+  html body main.article .post.cover-p .cover{position:sticky;top:84px;align-self:start}
+  html body main.article .post:not(.cover-p):not(.no-cover) .post-body{margin-top:40px}
+}
