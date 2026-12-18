@@ -21,8 +21,8 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
       {%- endif %}
       <div class="w-feat-info">
         <p class="w-feat-title">{{ feat.data.title }}</p>
-        <p class="w-feat-meta">{{ feat.date | dot }} · {{ feat.data.category | catLabel }}</p>
-        <p class="w-feat-meta">{%- for sl in feat.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        <p class="w-feat-meta">{{ feat.date | dot }}</p>
+        <p class="w-feat-meta">{%- set fsub = feat.data | subline %}{{ (fsub | first) if fsub.length > 1 else (fsub | join(" · ")) }}</p>
       </div>
     </a>
   </section>
