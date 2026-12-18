@@ -1105,3 +1105,7 @@ html body main.article .post .post-body blockquote p{font-size:15px!important;li
   html body main.article .post.cover-p .cover{position:sticky;top:84px;align-self:start}
   html body main.article .post:not(.cover-p):not(.no-cover) .post-body{margin-top:40px}
 }
+/* 가로 사진·사진 없는 글: 본문을 왼쪽 제목선에서 시작해 왼쪽을 비우지 않는다 */
+@media (min-width:761px){
+  html body main.article .post:not(.cover-p) .post-body{grid-column:1/3}
+}
