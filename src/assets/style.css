@@ -1040,3 +1040,7 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
 /* About 연락처: 이름표와 값은 붙이고, 묶음 사이는 띄운다 */
 .about .about-contact .lab + p{margin-top:2px}
 .about .about-contact p + .lab{margin-top:22px}
+/* Writing 카테고리 이름표는 모바일에서도 보인다 */
+.writing .select span{display:block;font-size:14px;line-height:17px;font-weight:400;letter-spacing:-.05em;color:var(--ink)}
+/* 사진 캡션 12px에서 11px로 */
+.cover figcaption,.post .cover figcaption,.cv .cover figcaption,.cv-photo figcaption,main.article .post .cover figcaption{font-size:11px;line-height:1.4}
