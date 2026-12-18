@@ -764,3 +764,40 @@ main.wrap-wide{width:100%}
   .cv .cover figcaption{white-space:nowrap}
   .cv-lede em,.cv .cover em{font-style:normal}
 }
+
+/* PC 글자 크기. 한곳에서 관리한다: 기본 --f, 메뉴 --f-s, 하단 정보와 사진 설명 --f-xs */
+@media (min-width:761px){
+  :root{--f:15px;--f-s:14px;--f-xs:13px;--f-h:17px;--f-lead:20px;--f-body:17px}
+  .site-name,.site-name b,.site-name span{font-size:var(--f)}
+  .site-nav a{font-size:var(--f-s)}
+  .foot-left p{font-size:var(--f-s);line-height:1.2}
+  .foot-left .foot-links a,.foot-right p,.foot-right p a{font-size:var(--f-xs);line-height:1.2}
+  .statement h1{font-size:var(--f-lead)}
+  .page-title,body:has(.cv-lede) h1,.cv h1{font-size:40px;line-height:43px}
+  .select span,.select select,.pages button{font-size:var(--f)}
+  .cell-label,.cell-label .t,.cell-label .c,.cell-label .s,
+  .row-link,.row-link .r-date,.row-link .r-title,.row-link .r-sub,.row-link .r-cat{font-size:var(--f)}
+  .rowlist li,.rowlist li span,.rowlist li a,.rowlist li em{font-size:var(--f)}
+  .about-bio p,.about-contact p,.about-contact a,.cv .cv-lede,.cv .cv-updated{font-size:var(--f)}
+  .about-bio p,.cv .cv-lede{line-height:1.55;letter-spacing:-.04em}
+  .about .about-bio,.cv .cv-lede{max-width:680px}
+  .sec h2,.cv .sec h2,.about .sec h2{font-size:var(--f-h)}
+  .cv .cover figcaption,.post .cover figcaption{font-size:var(--f-xs)}
+  .post-head h1{font-size:28px}
+  .post .post-cat,.post .post-dek,.post .post-info,.post .share-open,.post .artinfo,.post .text-btn,.pager .lab,.pager .ttl{font-size:var(--f)}
+  .post .prose,.post .prose p{font-size:var(--f-body)}
+  .post .prose h2{font-size:20px}
+  .post .prose blockquote p,.post .prose blockquote p + p{font-size:var(--f)}
+  .post .prose,.post .endnote,.post-head,.post-info{max-width:700px}
+}
+@media (min-width:761px){
+  .rowlist li .when,.rowlist li span:nth-child(n){font-size:var(--f)}
+  .about .about-contact p:nth-child(n){font-size:var(--f)}
+  .site-foot .foot-left p:first-child{font-size:var(--f-s)}
+  /* 영문 대문자는 한글보다 커 보인다. 두 소개글이 눈에 같은 크기로 보이도록 보정 */
+  .about .about-bio p{font-size:calc(var(--f) + 1px);line-height:27px}
+  .cv .cv-head .cv-lede{font-size:var(--f);line-height:27px}
+}
+@media (min-width:1200px){.rowlinks .row-link{grid-template-columns:112px minmax(0,1fr) minmax(0,1fr) 76px}}
+@media (min-width:861px){.rowlist li{padding-left:128px;max-width:1120px}}
+@media (min-width:1200px){:root{--f:16px;--f-s:15px;--f-xs:14px;--f-h:18px;--f-lead:22px;--f-body:18px}}
