@@ -1109,3 +1109,23 @@ html body main.article .post .post-body blockquote p{font-size:15px!important;li
 @media (min-width:761px){
   html body main.article .post:not(.cover-p) .post-body{grid-column:1/3}
 }
+
+/* CV: 사진을 위에, 소개글과 연락처를 아래에. About과 같은 연락처 형식 */
+html body main.cv .cv-intro{margin-top:28px}
+html body main.cv .cv-intro .cv-lede{max-width:640px;margin:0;grid-column:auto;grid-row:auto}
+html body main.cv .cv-contact{margin-top:28px}
+html body main.cv .cv-contact p{margin:0}
+html body main.cv .cv-contact .lab{font-weight:500;color:var(--ink)}
+html body main.cv .cv-contact .lab + p{margin-top:2px}
+html body main.cv .cv-contact p + .lab{margin-top:22px}
+html body main.cv .cv-contact a{font-weight:500;color:var(--ink);text-decoration:none}
+@media (min-width:761px){
+  html body main.cv .cover{grid-column:1/-1;grid-row:2;margin:90px 0 0;max-width:857px}
+  html body main.cv .cv-intro{grid-column:1/-1;grid-row:3;margin-top:40px}
+}
+/* 글 상세: 가로 사진 글 본문은 가운데 두 칸, 세로 사진은 사진과 본문 사이를 넓힌다, 인용 출처는 행간을 좁힌다 */
+@media (min-width:761px){
+  html body main.article .post:not(.cover-p) .post-body{grid-column:2/4}
+  html body main.article .post.cover-p .cover{padding-right:clamp(32px,5vw,72px)}
+}
+html body main.article .post .post-body blockquote p + p{font-size:14px!important;line-height:1.45!important;margin-top:14px}
