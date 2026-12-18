@@ -1028,3 +1028,5 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
   .site-head .site-nav{gap:11px;font-size:12px;letter-spacing:-.05em}
 }
 @media (max-width:380px){.site-head .site-nav a[href="/about/"]{display:none}}
+.site-foot .foot-links a[href="/about/"]{display:none}
+@media (max-width:380px){.site-foot .foot-links a[href="/about/"]{display:inline}}
