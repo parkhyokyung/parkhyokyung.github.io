@@ -801,3 +801,40 @@ main.wrap-wide{width:100%}
 @media (min-width:1200px){.rowlinks .row-link{grid-template-columns:112px minmax(0,1fr) minmax(0,1fr) 76px}}
 @media (min-width:861px){.rowlist li{padding-left:128px;max-width:1120px}}
 @media (min-width:1200px){:root{--f:16px;--f-s:15px;--f-xs:14px;--f-h:18px;--f-lead:22px;--f-body:18px}}
+
+/* 큰 화면: 본문 폭을 1620px로 묶고 양옆을 비운다 (첫 화면 제외) */
+@media (min-width:1200px){
+  .page-head.wrap-wide,main.wrap-wide,.lead.wrap-wide,.post.wrap-wide,.pager.wrap-wide{box-sizing:border-box;width:100%;max-width:1672px;margin-inline:auto}
+  /* Writing: 대표글 사진과 목록을 반반으로. 목록은 날짜, 제목과 작품, 분류 */
+  .lead:not(:has(.works)) .lead-feature{grid-column:1/7}
+  .lead:not(:has(.works)) .lead-list{grid-column:7/13;padding-left:20px}
+  .rowlinks .row-link{grid-template-columns:112px minmax(0,1fr) auto;gap:2px 20px;padding-block:14px}
+  .rowlinks .r-date{grid-column:1;grid-row:1}
+  .rowlinks .r-title{grid-column:2;grid-row:1}
+  .rowlinks .r-sub{grid-column:2;grid-row:2}
+  .rowlinks .r-cat{grid-column:3;grid-row:1}
+  /* 글 페이지도 같은 반반 */
+  .post .cover{grid-column:1/7}
+  .post .cover img{width:100%;height:auto;max-height:calc(100vh - 170px);object-fit:cover}
+  .rowlinks .row-link{align-items:start}
+  .post-head,.post-info,.post-body{grid-column:7/13;padding-left:20px}
+  .post-head,.post-info,.post .prose,.post .endnote{max-width:720px}
+}
+@media (min-width:1200px){
+  .page-head.wrap-wide{min-height:153px}
+  .rowlinks .r-date,.rowlinks .r-title,.rowlinks .r-sub,.rowlinks .r-cat{margin:0;padding:0;line-height:22px}
+}
+
+/* 목록과 글 제목의 첫 줄을 사진 윗변에 맞춘다. --lab-h: 대표글 제목 두 줄과 사진 사이 간격의 합 */
+@media (min-width:761px){
+  .lead:not(:has(.works)) .lead-list{padding-top:calc(var(--lab-h) - 4px);padding-left:24px}
+  :root{--lab-h:52px}
+}
+@media (min-width:861px){.post-head{margin-top:-7px}}
+/* 사진과 글 사이 여백 */
+@media (min-width:1200px){
+  .lead:not(:has(.works)) .lead-list,.post-head,.post-info,.post-body{padding-left:64px}
+  .post-head,.post-info,.post .prose,.post .endnote{max-width:740px}
+  .post .prose,.post .endnote{max-width:676px}
+}
+@media (min-width:1200px){:root{--lab-h:55px}}
