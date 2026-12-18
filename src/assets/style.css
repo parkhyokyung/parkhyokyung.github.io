@@ -1142,3 +1142,8 @@ html body main.article .post .post-body blockquote p + p{font-size:14px!importan
   .lead:has(.works) .cell-media{flex:1 1 auto;min-height:0;position:relative}
   .lead:has(.works) .cell-media img{position:absolute;inset:0;width:100%;height:100%}
 }
+
+/* CV: 사진 없음. 제목 바로 아래에 소개글과 연락처 */
+@media (min-width:761px){
+  html body main.cv .cv-intro{grid-row:2;margin-top:56px}
+}
