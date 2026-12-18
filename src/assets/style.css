@@ -1133,3 +1133,12 @@ html body main.article .post .post-body blockquote p + p{font-size:14px!importan
 @media (min-width:761px){
   html body main.article .post:not(.cover-p) .post-body{grid-column:1/-1;justify-self:center;width:min(100%,760px)}
 }
+
+/* Dramaturgy 데스크톱·태블릿: 같은 줄의 사진은 아래선을 맞춘다. 가로 3:2와 세로 5:7의 높이 차를 줄 높이로 흡수 */
+@media (min-width:761px){
+  .lead:has(.works){align-items:stretch}
+  .lead:has(.works) .cell{display:flex}
+  .lead:has(.works) .cell-link{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:auto}
+  .lead:has(.works) .cell-media{flex:1 1 auto;min-height:0;position:relative}
+  .lead:has(.works) .cell-media img{position:absolute;inset:0;width:100%;height:100%}
+}
