@@ -862,7 +862,7 @@ main.wrap-wide{width:100%}
 }
 @media (min-width:1200px){.post-head,.post-info{max-width:704px}.post .prose,.post .endnote{max-width:640px}}
 
-/* PC 푸터: 한 줄. ©2026 이름 | About CV ... Email. 휴대폰은 세 줄 그대로, 이메일은 어디서나 CV 줄 */
+/* 푸터: 한 줄. ©2026 이름 | About CV ... Email. 이메일은 어디서나 CV 줄. 휴대폰 규칙은 맨 아래 */
 @media (min-width:761px){
   .site-foot{flex-wrap:nowrap;align-items:baseline;padding-bottom:22px}
   .foot-left{display:flex;align-items:baseline;gap:0}
@@ -870,4 +870,15 @@ main.wrap-wide{width:100%}
   .foot-left > p:first-child::after{content:"|";margin:0 11px;font-weight:400}
   .foot-left .foot-links{display:flex;flex-direction:row;gap:14px;margin:0;padding:0}
   .foot-right{flex-direction:row-reverse;align-items:baseline;gap:20px;width:auto;white-space:nowrap}
+}
+
+/* 휴대폰 푸터도 한 줄. About의 디자인 출처는 자리가 없어 이메일 윗줄에 둔다 */
+@media (max-width:760px){
+  .site-foot{align-items:flex-end;gap:12px}
+  .foot-left{display:flex;align-items:baseline;white-space:nowrap}
+  .site-foot .foot-left p{margin:0;padding:0}
+  .foot-left > p:first-child::after{content:"|";margin:0 9px;font-weight:400}
+  .foot-left .foot-links{display:flex;flex-direction:row;gap:12px;margin:0}
+  .foot-left .foot-links a{padding:0}
+  .foot-right{gap:10px}
 }
