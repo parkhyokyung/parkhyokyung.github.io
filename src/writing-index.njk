@@ -32,7 +32,7 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
       <span>Category</span>
       <select id="cat" aria-label="분류">
         <option value="all">전체 {{ all.length }}</option>
-        {%- for pair in [["criticism","비평"],["brief","단평"],["programme","프로그램 글"],["academic","논문"],["roundtable","좌담·인터뷰"]] %}
+        {%- for pair in [["criticism","비평"],["brief","단평"],["programme","프로그램"],["academic","논문"],["roundtable","좌담·인터뷰"]] %}
         {%- set n = (all | byCategory(pair[0])).length %}
         {%- if n %}<option value="{{ pair[0] }}">{{ pair[1] }} {{ n }}</option>{% endif %}
         {%- endfor %}
