@@ -45,6 +45,7 @@
     <nav class="site-nav" aria-label="섹션">
       <a href="/writing/"{% if page.url and page.url.startsWith('/writing/') %} aria-current="page"{% endif %}>Writing</a>
       <a href="/dramaturgy/"{% if page.url == '/dramaturgy/' %} aria-current="page"{% endif %}>Dramaturgy</a>
+      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="head-tools">
       <button class="icon-btn" type="button" id="btn-search" aria-expanded="false" aria-controls="panel" aria-label="검색">
@@ -80,9 +81,12 @@
   {%- if page.url == '/about/' %}
   <p class="foot-credit" lang="en"><a href="https://www.framer.com/marketplace/templates/k-nstler/" target="_blank" rel="noopener">Design based on Künstler by Soo Lee</a></p>
   {%- endif %}
-  <div class="foot-left">
-    <p>©{{ "now" | year }} Park Hyokyung</p>
-    <p class="foot-links"><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a><a href="/cv/" lang="en"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a></p>
+  <div class="foot-row">
+    <div class="foot-left">
+      <p>©{{ "now" | year }} Park Hyokyung</p>
+      <p class="foot-links"><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a><a href="/cv/" lang="en"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a></p>
+    </div>
+    <p class="foot-mail"><a href="mailto:hyokyung.scene@gmail.com">Email</a></p>
   </div>
 </footer>
 

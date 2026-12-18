@@ -1000,13 +1000,31 @@ main.wrap-wide{width:100%}
   .post .cover img{aspect-ratio:auto;height:auto;object-fit:contain}
 }
 
-/* 메인: 사진 없이 소개글과 최근 글 */
-body.home{height:auto;min-height:0;overflow:visible}
-.home .home-main{display:block;flex:none!important;height:auto!important;min-height:0}
-.home .statement{display:block;flex:none;padding-top:clamp(92px,18vh,170px)}
-.home .home-recent{margin-top:clamp(80px,14vh,140px)}
+/* 메인: 레퍼런스 한 화면. 소개글은 남는 공간 가운데, 최근 글은 사진 띠가 있던 아래쪽 */
+body.home{height:auto;min-height:100dvh;overflow:visible}
+.home .home-main{display:flex;flex-direction:column;flex:1 1 auto!important;height:auto!important;min-height:0}
+.home .statement{flex:1 1 auto;display:flex;align-items:center;box-sizing:border-box;width:100%;max-width:calc(1352px + 2*var(--gut));margin-inline:auto;padding-block:48px}
+.home .statement h1{max-width:464px;margin:0;font-size:16px;line-height:22.4px;font-weight:500;letter-spacing:-.047em;color:var(--ink-3)}
+.home .statement h1 b{font-weight:500}
+.home .home-recent{padding-bottom:clamp(14px,2.5vh,28px)}
 .home .home-recent .w-list{margin-top:0}
 .home .home-all{margin:18px 0 0;font-size:14px;line-height:1.4;letter-spacing:-.05em}
 .home .home-all a{color:var(--ink-3);text-decoration:none}
 .home .home-all a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.22em}
-.home .statement{box-sizing:border-box;width:100%;max-width:calc(1352px + 2*var(--gut));margin-inline:auto}
+@media (max-width:760px){
+  .home .home-main{min-height:calc(100svh - 120px)}
+  .home .statement{align-items:flex-start;padding-block:108px 0}
+  .home .statement h1{max-width:none}
+  .home .home-recent{padding-bottom:80px}
+  .home .site-foot{padding-top:100px}
+}
+
+/* 푸터 오른쪽 끝 이메일: 데스크탑에서만 */
+.site-foot .foot-row{display:flex;justify-content:space-between;align-items:baseline;width:100%}
+.site-foot .foot-mail{display:none;margin:0;padding:0;font-size:12px;line-height:14.4px;font-weight:500;letter-spacing:-.05em;text-transform:uppercase}
+@media (min-width:761px){.site-foot .foot-mail{display:block}}
+@media (max-width:760px){
+  .home .statement{padding-block:94px 0}
+  .site-head .site-nav{gap:11px;font-size:12px;letter-spacing:-.05em}
+}
+@media (max-width:380px){.site-head .site-nav a[href="/about/"]{display:none}}
