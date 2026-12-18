@@ -1068,3 +1068,9 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
 }
 .writing .w-search .icon-btn{margin-right:-5px}
 .cv em,.cv .rowlist li em,.cv .rowlist li span em,.cv .cover figcaption em{font-size:1em;line-height:1}
+/* 일관성 점검 후 정리: About 소개글은 같은 페이지 본문(16px)과 같게, 크레딧은 푸터 링크와 같게, 쪽 버튼은 Writing 목록(14px)과 같게 */
+@media (min-width:761px){
+  .about .about-bio p{font-size:16px;line-height:1.4;letter-spacing:-.05em}
+  .about ~ .site-foot .foot-credit,.site-foot .foot-credit,.site-foot .foot-credit a{font-size:12px;line-height:14.4px}
+  .pages button{font-size:14px}
+}
