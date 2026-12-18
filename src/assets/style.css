@@ -1129,3 +1129,7 @@ html body main.cv .cv-contact a{font-weight:500;color:var(--ink);text-decoration
   html body main.article .post.cover-p .cover{padding-right:clamp(32px,5vw,72px)}
 }
 html body main.article .post .post-body blockquote p + p{font-size:14px!important;line-height:1.45!important;margin-top:14px}
+/* 가로 사진 글 본문: 칸 계산이 아니라 읽는 폭 기준. 가운데에 최대 760px */
+@media (min-width:761px){
+  html body main.article .post:not(.cover-p) .post-body{grid-column:1/-1;justify-self:center;width:min(100%,760px)}
+}
