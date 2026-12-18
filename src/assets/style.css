@@ -1074,3 +1074,27 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
   .about ~ .site-foot .foot-credit,.site-foot .foot-credit,.site-foot .foot-credit a{font-size:12px;line-height:14.4px}
   .pages button{font-size:14px}
 }
+/* 타이포 최종 정리: 영문 대문자는 레퍼런스 실측값, 한글 본문은 15px */
+.site-head .site-name b,.site-head .site-name span{font-size:14px;line-height:16.8px}
+.site-head .site-nav a{font-size:13px;line-height:15.6px}
+.page-title,.cv-head h1{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.05em}
+@media (min-width:761px){.page-title,.cv-head h1{font-size:38px;line-height:45.6px}}
+.sec h2{font-size:16px;line-height:22.4px;letter-spacing:-.047em}
+.cv .cv-lede,.cv .cv-mail,.cv .rowlist li,.cv .rowlist li span,.cv .rowlist .when{font-size:14px;line-height:19.6px;letter-spacing:-.05em}
+.post-body p,.post-body li{font-size:15px;line-height:1.75}
+.post-body blockquote p{font-size:15px;line-height:1.7}
+.about .about-bio p,.about .rowlist li,.about .rowlist li span,.about .rowlist .when{font-size:15px;line-height:21px;letter-spacing:-.05em}
+.lead .cell-label,.lead .cell-label .t,.lead .cell-label .s,.lead .cell-label .c{font-size:15px;line-height:21px}
+.writing .w-date,.writing .w-title,.writing .w-sub,.writing .w-cat,.writing .w-feat-title,.writing .w-feat-meta{font-size:15px;line-height:21px;letter-spacing:-.05em}
+.pages button{font-size:14px}
+main .sec h2,main.cv .sec h2,main.about .sec h2{font-size:16px;line-height:22.4px;letter-spacing:-.047em}
+.about .about-contact .lab,.about .about-contact a,.about .about-contact p{font-size:14px;line-height:19.6px;letter-spacing:-.05em}
+html body .cv-head h1{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.05em}
+@media (min-width:761px){html body .cv-head h1{font-size:38px;line-height:45.6px}}
+html body main.cv :is(p,li,span,a,dt,dd){font-size:14px;line-height:19.6px;letter-spacing:-.05em}
+html body .post-body p,html body .post-body li{font-size:15px;line-height:1.75}
+html body .post-body blockquote p{font-size:15px;line-height:1.7}
+html body .about .about-contact .lab,html body .about .about-contact a,html body .about .about-contact p{font-size:14px;line-height:19.6px}
+html body main.cv .cv-lede,html body main.cv .cv-lede *,html body main.cv .cv-updated,html body main.cv .cv-mail{font-size:14px!important;line-height:19.6px!important;letter-spacing:-.05em!important}
+html body main.article .post .post-body p,html body main.article .post .post-body li{font-size:15px!important;line-height:1.75!important}
+html body main.article .post .post-body blockquote p{font-size:15px!important;line-height:1.7!important}
