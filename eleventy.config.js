@@ -37,6 +37,8 @@ export default function (config) {
   config.addFilter("subline", (data) => {
     const t = (data.work || "").match(/〈[^〉]+〉/);
     const dup = t && data.source && data.source.includes(t[0]);
+    // 단평은 단체·작품 없이 실린 곳만 보여준다
+    if (data.category === "brief") return [data.source].filter(Boolean);
     return [dup ? null : data.work, data.source].filter(Boolean);
   });
 

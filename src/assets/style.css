@@ -886,3 +886,5 @@ main.wrap-wide{width:100%}
 .cv .cv-lede strong{font-weight:500}
 /* 분류 메뉴: 이름표 없이. 있던 자리만큼 비워 제목과 줄을 맞춘다 */
 .select{padding-top:25px}
+/* 목록의 글 제목은 한 단계 굵게 */
+.r-title{font-weight:500}
