@@ -878,3 +878,6 @@ main.wrap-wide{width:100%}
 .foot-credit a:hover{color:var(--ink)}
 @media (min-width:761px){.site-foot{align-items:flex-start}.site-foot .foot-credit{font-size:var(--f-xs)}}
 @media (max-width:760px){.site-foot{align-items:flex-start;gap:8px}}
+/* CV 소개글 아래 이메일. About의 연락처와 같은 글씨 */
+.cv-mail{display:block;width:fit-content;margin-top:16px;font-weight:500}
+.cv-mail:hover{color:var(--ink-3)}
