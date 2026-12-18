@@ -5,52 +5,54 @@ title: 글
 description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 글, 논문
 ---
 {%- set all = collections.writing -%}
-<main class="listing">
+<main class="listing writing">
   <header class="page-head wrap-wide">
     <h1 class="page-title">Writing</h1>
-    <div class="select-box">
-      <label class="select">
-        <select id="cat" aria-label="분류">
-          <option value="all">전체 {{ all.length }}</option>
-          {%- for pair in [["criticism","비평"],["brief","단평"],["programme","프로그램 글"],["academic","논문"],["roundtable","좌담·인터뷰"]] %}
-          {%- set n = (all | byCategory(pair[0])).length %}
-          {%- if n %}<option value="{{ pair[0] }}">{{ pair[1] }} {{ n }}</option>{% endif %}
-          {%- endfor %}
-        </select>
-      </label>
-    </div>
   </header>
 
   {%- set feat = null -%}
   {%- for it in all -%}{%- if not feat and it.data.featured -%}{%- set feat = it -%}{%- endif -%}{%- endfor -%}
   {%- if not feat -%}{%- set feat = all[0] -%}{%- endif -%}
   {%- set fhref = feat.url if feat.data.hasPage else feat.data.link %}
-  <div class="lead wrap-wide">
-    <div class="lead-feature cell" data-cat="{{ feat.data.category }}">
-      <a class="cell-link" href="{{ fhref }}"{% if not feat.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
-        <p class="cell-label"><span class="t">{{ feat.data.title }}</span><span class="c">{{ feat.data.category | catLabel }}</span>{% if feat.data.image and feat.data.work %}<span class="s">{{ feat.data.work }}</span>{% endif %}</p>
-        {%- if feat.data.image %}
-        <div class="cell-media"><img src="{{ feat.data.image }}" alt="{{ feat.data.image_alt or '' }}"></div>
-        {%- else %}
-        <div class="cell-media text"><span>{{ feat.date | dot }}</span><span>{%- for sl in feat.data | subline %}{{ sl }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span></div>
-        {%- endif %}
-      </a>
-    </div>
-    <div class="lead-list">
-    <ul class="rowlinks">
+  <section class="wsec w-feature cell" data-cat="{{ feat.data.category }}">
+    <a class="w-feat-link" href="{{ fhref }}"{% if not feat.data.hasPage %} target="_blank" rel="noopener"{% endif %}>
+      {%- if feat.data.image %}
+      <div class="w-feat-media"><img src="{{ feat.data.image }}" alt="{{ feat.data.image_alt or '' }}"></div>
+      {%- endif %}
+      <div class="w-feat-info">
+        <p class="w-feat-title">{{ feat.data.title }}</p>
+        <p class="w-feat-meta">{{ feat.date | dot }} · {{ feat.data.category | catLabel }}</p>
+        <p class="w-feat-meta">{%- for sl in feat.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+    </a>
+  </section>
+
+  <div class="wsec w-filter">
+    <label class="select">
+      <span>Category</span>
+      <select id="cat" aria-label="분류">
+        <option value="all">전체 {{ all.length }}</option>
+        {%- for pair in [["criticism","비평"],["brief","단평"],["programme","프로그램 글"],["academic","논문"],["roundtable","좌담·인터뷰"]] %}
+        {%- set n = (all | byCategory(pair[0])).length %}
+        {%- if n %}<option value="{{ pair[0] }}">{{ pair[1] }} {{ n }}</option>{% endif %}
+        {%- endfor %}
+      </select>
+    </label>
+  </div>
+
+  <div class="wsec w-list">
+    <ul class="wrows">
     {%- for item in all %}{% if item.page.inputPath != feat.page.inputPath %}
     {%- set href = item.url if item.data.hasPage else item.data.link %}
       <li class="item" data-cat="{{ item.data.category }}">
-        <{{ 'a' if href else 'div' }} class="row-link"{% if href %} href="{{ href }}"{% if not item.data.hasPage %} target="_blank" rel="noopener"{% endif %}{% endif %}>
-          <time class="r-date" datetime="{{ item.date | iso }}">{{ item.date | dot }}</time>
-          <span class="r-title">{{ item.data.title }}</span>
-          <span class="r-sub">{%- for sl in item.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
-          <span class="r-cat">{{ item.data.category | catLabel }}</span>
+        <{{ 'a' if href else 'div' }} class="w-row"{% if href %} href="{{ href }}"{% if not item.data.hasPage %} target="_blank" rel="noopener"{% endif %}{% endif %}>
+          <time class="w-date" datetime="{{ item.date | iso }}">{{ item.date | dot }}</time>
+          <span class="w-main"><span class="w-title">{{ item.data.title }}</span><span class="w-sub">{%- for sl in item.data | subline %}{{ sl }}{% if not loop.last %} · {% endif %}{% endfor %}</span></span>
+          <span class="w-cat">{{ item.data.category | catLabel }}</span>
         </{{ 'a' if href else 'div' }}>
       </li>
     {%- endif %}{% endfor %}
     </ul>
     <nav class="pages" id="pages" aria-label="페이지" hidden></nav>
-    </div>
   </div>
 </main>

@@ -888,3 +888,46 @@ main.wrap-wide{width:100%}
 .select{padding-top:25px}
 /* 목록의 글 제목은 한 단계 굵게 */
 .r-title{font-weight:500}
+
+/* Writing: 레퍼런스 News 구조. 제목, 대표글(가로), 분류, 줄로 나뉜 목록 */
+.writing .wsec{box-sizing:border-box;width:100%;max-width:calc(1352px + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.writing .w-feature[hidden]{display:none}
+.writing .w-feat-link{display:flex;flex-direction:column;gap:12px;color:var(--ink);text-decoration:none}
+.writing .w-feat-info{order:-1}
+.writing .w-feat-info p{margin:0;font-size:14px;line-height:1.4;letter-spacing:-.05em;font-weight:400;color:var(--ink-3)}
+.writing .w-feat-info .w-feat-title{color:var(--ink);font-weight:500}
+.writing .w-feat-media{aspect-ratio:16/9;overflow:hidden;background:var(--tile)}
+.writing .w-feat-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.writing .w-filter{margin-top:60px}
+.writing .select{padding-top:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.writing .select span{display:none}
+.writing .select select{width:180px;min-width:180px}
+.writing .w-list{margin-top:30px}
+.writing .wrows{list-style:none;margin:0;padding:0}
+.writing .w-row{display:grid;grid-template-columns:122px minmax(0,1fr);column-gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4;letter-spacing:-.05em;font-weight:400}
+.writing .w-row{grid-template-rows:auto 1fr}
+.writing .w-date{grid-column:1;grid-row:1}
+.writing .w-cat{grid-column:1;grid-row:2;color:var(--ink-3)}
+.writing .w-main{grid-column:2;grid-row:1/3;display:block;min-width:0}
+.writing .w-title{display:block;font-weight:500;text-wrap:pretty}
+.writing .w-sub{display:block;color:var(--ink-3)}
+.writing .w-sub:empty{display:none}
+.writing a.w-row:hover .w-title{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.writing .pages{margin-top:32px}
+@media (min-width:761px){
+  .writing .w-feat-link{display:grid;grid-template-columns:67.6% minmax(0,1fr);column-gap:0;align-items:start}
+  .writing .w-feat-media{grid-column:1;grid-row:1}
+  .writing .w-feat-info{order:0;grid-column:2;grid-row:1;padding-left:var(--gut)}
+  .writing .w-filter{margin-top:100px}
+  .writing .select span{display:block;font-size:14px;line-height:17px;font-weight:400;letter-spacing:-.05em;color:var(--ink)}
+  .writing .w-list{margin-top:30px}
+  .writing .w-row{grid-template-columns:16.57% 25.52% 25.52% minmax(0,1fr);column-gap:0;align-items:center;padding:16px 0}
+  .writing .w-row{grid-template-rows:none}
+  .writing .w-main{display:contents}
+  .writing .w-date,.writing .w-title,.writing .w-cat,.writing .w-sub{grid-row:1}
+  .writing .w-date{grid-column:1}
+  .writing .w-title{grid-column:2;padding-right:24px}
+  .writing .w-cat{grid-column:3}
+  .writing .w-sub{grid-column:4}
+  .writing .w-list{padding-bottom:80px}
+}

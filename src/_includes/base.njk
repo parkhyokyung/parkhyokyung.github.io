@@ -131,7 +131,7 @@
         b.type='button'; b.textContent=label; b.setAttribute('aria-label',aria||label+'쪽');
         if(on) b.setAttribute('aria-current','page');
         if(n<1||n>total) b.disabled=true;
-        b.addEventListener('click',function(){page=n;paginate();var t=document.querySelector('.lead-list');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-80})});
+        b.addEventListener('click',function(){page=n;paginate();var t=document.querySelector('.lead-list,.w-list');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-80})});
         nav.appendChild(b);
       };
       add('이전',page-1,false,'이전 쪽');
