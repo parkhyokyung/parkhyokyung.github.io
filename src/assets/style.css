@@ -1098,3 +1098,5 @@ html body .about .about-contact .lab,html body .about .about-contact a,html body
 html body main.cv .cv-lede,html body main.cv .cv-lede *,html body main.cv .cv-updated,html body main.cv .cv-mail{font-size:14px!important;line-height:19.6px!important;letter-spacing:-.05em!important}
 html body main.article .post .post-body p,html body main.article .post .post-body li{font-size:15px!important;line-height:1.75!important}
 html body main.article .post .post-body blockquote p{font-size:15px!important;line-height:1.7!important}
+/* 세로 사진 글: 본문 첫 글자 윗선을 사진 윗선에 맞춘다 */
+@media (min-width:761px){html body main.article .post.cover-p .post-body{margin-top:48px}}
