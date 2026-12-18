@@ -1067,3 +1067,4 @@ body.home{height:auto;min-height:100dvh;overflow:visible}
   .writing .w-search input{max-width:none}
 }
 .writing .w-search .icon-btn{margin-right:-5px}
+.cv em,.cv .rowlist li em,.cv .rowlist li span em,.cv .cover figcaption em{font-size:1em;line-height:1}
