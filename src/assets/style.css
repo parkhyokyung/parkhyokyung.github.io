@@ -1195,4 +1195,7 @@ html body main.about .about-contact p:nth-child(n),html body main.about .about-c
 }
 
 /* Dramaturgy 작품명: 한 단계 굵게 */
-html body .lead .cell-label>.t{font-weight:600}
+html body .lead .cell-label>.t{font-weight:500}
+
+/* 굵기 체계: 페이지 제목 600, 사이트 이름 600, 그 밖의 강조(작품·글 제목, 라벨, 링크, 소제목) 500 */
+html body .site-head .site-name b{font-weight:600}
