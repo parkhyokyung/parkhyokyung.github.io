@@ -13,7 +13,7 @@ description: 박효경이 상주 드라마터그로 함께한 성북동비둘기
   <div class="lead wrap-wide">
     <div class="lead-feature cell {{ 'p' if f.h > f.w else 'l' }}">
       <a class="cell-link" href="{{ f.link }}" target="_blank" rel="noopener">
-        <p class="cell-label"><span class="t">{{ f.title }}</span><span class="c">{{ f.date }}</span><span class="s">{{ f.venue }}</span></p>
+        <p class="cell-label"><span class="t">{{ f.title }}</span><span class="c">{{ f.date }}.</span><span class="s">{{ f.venue }}</span></p>
         <div class="cell-media"><img src="{{ f.image }}" alt="{{ f.alt or '' }}"{% if f.pos %} style="object-position:{{ f.pos }}"{% endif %}></div>
       </a>
     </div>
@@ -21,7 +21,7 @@ description: 박효경이 상주 드라마터그로 함께한 성북동비둘기
     {%- for p in productions %}{% if not loop.first %}
       <li class="cell {{ 'p' if p.h > p.w else 'l' }}">
         <a class="cell-link" href="{{ p.link }}" target="_blank" rel="noopener">
-          <p class="cell-label"><span class="t">{{ p.title }}</span><span class="c">{{ p.date }}</span><span class="s">{{ p.venue }}</span></p>
+          <p class="cell-label"><span class="t">{{ p.title }}</span><span class="c">{{ p.date }}.</span><span class="s">{{ p.venue }}</span></p>
           <div class="cell-media{% if not p.image %} text{% endif %}">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.alt or '' }}" loading="lazy"{% if p.pos %} style="object-position:{{ p.pos }}"{% endif %}>{% endif %}</div>
         </a>
       </li>
