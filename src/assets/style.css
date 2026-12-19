@@ -1159,3 +1159,9 @@ html body main.about .about-contact{margin:32px 0 0;grid-column:auto;grid-row:au
   html body main.about .about-contact{margin-top:40px}
 }
 html body main.about .about-contact p:nth-child(n),html body main.about .about-contact p:nth-child(n) a{font-size:14px;line-height:19.6px}
+
+/* Writing 대표글: 사진이 글을 압도하지 않게. 가로는 절반 폭, 세로는 4분의 1 폭. Dramaturgy 사진 틀과 같은 비율 */
+@media (min-width:761px){
+  html body .writing .w-feature.l .w-feat-link{grid-template-columns:50% minmax(0,1fr)}
+  html body .writing .w-feature.p .w-feat-link{grid-template-columns:25% minmax(0,1fr)}
+}
