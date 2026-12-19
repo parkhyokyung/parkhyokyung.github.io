@@ -1166,15 +1166,12 @@ html body main.about .about-contact p:nth-child(n),html body main.about .about-c
   html body .writing .w-feature.p .w-feat-link{grid-template-columns:25% minmax(0,1fr)}
 }
 
-/* Writing 대표글: PC에서는 제목을 키워 대표글답게. 날짜와 부제는 한 단계 위로 */
+/* Writing 대표글: PC에서는 제목만 한 단계 키운다. 날짜와 부제는 목록과 같은 15px */
 @media (min-width:761px){
-  html body .writing .w-feat-info p.w-feat-title{font-size:22px;line-height:1.35;letter-spacing:-.045em;font-weight:500}
-  html body .writing .w-feat-info p.w-feat-meta{font-size:16px;line-height:1.5}
-  html body .writing .w-feat-info p.w-feat-title + p{margin-top:8px}
+  html body .writing .w-feat-info p.w-feat-title{font-size:19px;line-height:1.35;letter-spacing:-.045em;font-weight:500;margin-top:-2px}
+  html body .writing .w-feat-info p.w-feat-meta{font-size:15px;line-height:1.5}
+  html body .writing .w-feat-info p.w-feat-title + p{margin-top:6px}
 }
 @media (min-width:1101px){
-  html body .writing .w-feat-info p.w-feat-title{font-size:28px;line-height:1.3;letter-spacing:-.05em}
-  html body .writing .w-feat-info p.w-feat-meta{font-size:17px}
+  html body .writing .w-feat-info p.w-feat-title{font-size:22px;margin-top:-4px}
 }
-@media (min-width:761px){html body .writing .w-feat-info p.w-feat-title{margin-top:-3px}}
-@media (min-width:1101px){html body .writing .w-feat-info p.w-feat-title{margin-top:-6px}}
