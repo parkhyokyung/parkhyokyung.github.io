@@ -1158,3 +1158,4 @@ html body main.about .about-contact{margin:32px 0 0;grid-column:auto;grid-row:au
   html body main.about .about-bio p{font-size:17px!important;line-height:1.75!important}
   html body main.about .about-contact{margin-top:40px}
 }
+html body main.about .about-contact p:nth-child(n),html body main.about .about-contact p:nth-child(n) a{font-size:14px;line-height:19.6px}
