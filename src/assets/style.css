@@ -1147,3 +1147,14 @@ html body main.article .post .post-body blockquote p + p{font-size:14px!importan
 @media (min-width:761px){
   html body main.cv .cv-intro{grid-row:2;margin-top:56px}
 }
+
+/* About: CV와 같은 구조. 사진 없이 제목 아래 소개글, 그 아래 연락처. PC에서는 소개글을 키운다 */
+html body main.about .about-top{display:block;margin-top:54px;row-gap:0}
+html body main.about .about-bio{max-width:640px;margin:0;grid-column:auto;grid-row:auto}
+html body main.about .about-contact{margin:32px 0 0;grid-column:auto;grid-row:auto}
+@media (min-width:761px){
+  html body main.about .about-top{margin-top:56px}
+  html body main.about .about-bio{max-width:680px}
+  html body main.about .about-bio p{font-size:17px!important;line-height:1.75!important}
+  html body main.about .about-contact{margin-top:40px}
+}
