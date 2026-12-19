@@ -1175,3 +1175,21 @@ html body main.about .about-contact p:nth-child(n),html body main.about .about-c
 @media (min-width:1101px){
   html body .writing .w-feat-info p.w-feat-title{font-size:22px;margin-top:-4px}
 }
+
+/* Dramaturgy PC: 레퍼런스 Works처럼 모든 썸네일을 3:4 한 가지 비율로. 4열, 태블릿 3열 */
+@media (min-width:761px){
+  .lead:has(.works){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lead:has(.works) .cell.l,.lead:has(.works) .cell.p{grid-column:span 1}
+  .lead:has(.works) .cell.l .cell-media,.lead:has(.works) .cell.p .cell-media,.lead:has(.works) .cell-media{aspect-ratio:3/4;flex:none}
+}
+@media (min-width:1101px){
+  .lead:has(.works){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Dramaturgy 휴대폰: 제목은 줄바꿈하고, 그 아래 줄에 극장(왼쪽)과 기간(오른쪽) */
+@media (max-width:760px){
+  .lead .cell-label{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px}
+  .lead .cell-label>.t{grid-column:1/-1;grid-row:1;white-space:normal;overflow:visible;text-overflow:clip}
+  .lead .cell-label>.s{grid-column:1;grid-row:2;white-space:normal;min-width:0}
+  .lead .cell-label>.c{grid-column:2;grid-row:2}
+  .lead .cell-label>.s ~ .c::before,.lead .cell-label>.c::before{content:none}
+}
