@@ -1193,3 +1193,6 @@ html body main.about .about-contact p:nth-child(n),html body main.about .about-c
   .lead .cell-label>.c{grid-column:2;grid-row:2}
   .lead .cell-label>.s ~ .c::before,.lead .cell-label>.c::before{content:none}
 }
+
+/* Dramaturgy 작품명: 한 단계 굵게 */
+html body .lead .cell-label>.t{font-weight:600}
