@@ -1313,3 +1313,9 @@ html body main.article .post .prose > :last-child{margin-bottom:0}
   html body main.article .pager .p-all{grid-column:2;grid-row:1;justify-self:start;text-align:left}
   html body main.article .pager .p-next{grid-column:2;grid-row:1;justify-self:end;text-align:right}
 }
+/* Writing 대표글(가로): 글 상세와 같은 두 쪽 격자. 사진은 가운데선 48 앞에서 끝나고, 제목과 정보는 가운데선에서 시작 */
+@media (min-width:761px){
+  html body .writing .w-feature.l .w-feat-link{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0}
+  html body .writing .w-feature.l .w-feat-media{margin-right:var(--s6)}
+}
+@media (min-width:761px){html body .writing .w-feature.l .w-feat-info{padding-left:0}}
