@@ -8,7 +8,9 @@
    photo filmstrip, 4-column image grid, 3-column work header, plain row lists. */
 :root{
   --paper:#ffffff; --tile:#f2f2f2; --screen:#0e0e0e;
-  --ink:#161616; --ink-2:#6f6f6f; --ink-3:#a8a8a8; --line:#e6e6e6;
+  --ink:#161616; --ink-2:#6f6f6f; --ink-3:#858585; --line:#e6e6e6;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
+  --read:760px; --ui:15px; --ui-lh:21px; --body:15px; --body-lh:1.75;
   --band:var(--tile); --yellow:var(--ink); --on-yellow:var(--paper);
   --gut:clamp(16px,1.8vw,28px);
   --sans:"Work Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -1250,3 +1252,19 @@ html body main.article .post-foot{margin:0 0 28px;font-size:15px;line-height:21p
 html body main.article .post-foot time,html body main.article .post-foot span{display:block}
 html body main.article .post-foot span{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:760px){html body main.article .post-foot{font-size:14px;line-height:20px}}
+
+/* 글 끝 블록 (DESIGN.md 'Post end'): 본문 열 안에서 가는 선 하나, 그 아래 한 줄에 왼쪽 일자·출처, 오른쪽 Share.
+   간격은 간격 단위만 쓴다. 본문→선 64, 선→글자 16, 끝 블록→쪽 이동 96 */
+html body main.article .post .endnote{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s4);align-items:start;margin-top:var(--s7);padding-top:var(--s3);border-top:1px solid var(--line)}
+html body main.article .post-foot{grid-column:1;grid-row:1;margin:0;font-size:var(--ui);line-height:var(--ui-lh);letter-spacing:-.03em;color:var(--ink-2)}
+html body main.article .post-foot time{display:block;color:var(--ink)}
+html body main.article .post-foot span{display:block;margin-top:0}
+html body main.article .post .endlink{grid-column:2;grid-row:1;margin:0;font-size:var(--ui);line-height:var(--ui-lh)}
+html body main.article .post .endlink .share-open{font-size:var(--ui);line-height:var(--ui-lh)}
+html body main.article .post .artinfo{grid-column:1/-1;grid-row:2;margin-top:var(--s3)}
+html body main.article .pager{margin-top:var(--s8)}
+@media (max-width:760px){:root{--ui:14px;--ui-lh:20px}}
+html body main.article .post .post-body .post-foot,html body main.article .post .post-body .post-foot *{font-size:var(--ui)!important;line-height:var(--ui-lh)!important}
+html body main.article .post .post-body .endlink .share-open{font-size:var(--ui)!important;line-height:var(--ui-lh)!important}
+html body main.article .pager{margin-top:0;padding-top:var(--s8)}
+html body main.article .post .prose > :last-child{margin-bottom:0}
