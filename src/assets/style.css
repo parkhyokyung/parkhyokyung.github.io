@@ -1209,3 +1209,38 @@ html body .site-head .site-name b{font-weight:600}
   html body .writing .w-feat-info p.w-feat-meta:nth-of-type(2){grid-column:2;grid-row:2;text-align:right;white-space:nowrap}
   html body .writing .w-feat-info p.w-feat-meta:nth-of-type(3){grid-column:1;grid-row:2;min-width:0}
 }
+
+/* 글 상세 헤더: 날짜·게재처 블록 정리
+   1) 왼쪽 묶음(제목·분류·부제)과 오른쪽 묶음(Date·Published)의 줄 간격을 27px 한 박자로 통일
+   2) PC에서는 두 묶음의 첫 글줄 기준선을 맞춤
+   3) 라벨 칸을 좁히고 라벨과 값의 기준선을 맞춤
+   4) 휴대폰에서는 본문 바로 위, 사진 아래에 같은 박자로 */
+html body main.article .post-info{font-size:15px;line-height:21px}
+html body main.article .post-info div{grid-template-columns:5.75rem minmax(0,1fr);gap:0 12px;align-items:baseline}
+html body main.article .post-info div + div{margin-top:6px}
+html body main.article .post-info dt,html body main.article .post-info dd{line-height:21px}
+html body main.article .post-info dd{word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:761px){
+  html body main.article .post-head .post-cat,html body main.article .post-head .post-dek{margin:6px 0 0;line-height:21px}
+  html body main.article .post-head{align-self:baseline;margin-top:0}
+  html body main.article .post-info{align-self:baseline;margin-top:0}
+}
+@media (max-width:760px){
+  html body main.article .post-info{font-size:14px;line-height:20px;margin-top:32px}
+  html body main.article .post-info div{grid-template-columns:5.5rem minmax(0,1fr)}
+  html body main.article .post-info dt,html body main.article .post-info dd{line-height:20px}
+  html body main.article .post-info div + div{margin-top:7px}
+}
+/* PC: Published 줄이 분류 줄과, 세 번째 줄이 부제 줄과 같은 높이에 앉도록 첫 간격만 넓힘 */
+@media (min-width:761px){html body main.article .post-info div:nth-child(2){margin-top:10px}}
+@media (min-width:861px){html body main.article .post-info div:nth-child(2){margin-top:9px}}
+
+/* 휴대폰: 날짜·게재처를 제목 바로 아래로 올려 제목과 한 묶음으로 읽히게. 사진은 그 아래 */
+@media (max-width:760px){
+  html body main.article .post{display:flex;flex-direction:column}
+  html body main.article .post-head{order:1}
+  html body main.article .post-info{order:2;margin-top:20px}
+  html body main.article .post .cover{order:3;margin-top:28px}
+  html body main.article .post-body{order:4;margin-top:48px}
+}
+@media (max-width:760px){html body main.article .post > *{width:100%;min-width:0}}
