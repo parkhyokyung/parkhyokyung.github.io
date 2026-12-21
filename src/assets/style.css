@@ -1244,3 +1244,9 @@ html body main.article .post-info dd{word-break:keep-all;overflow-wrap:anywhere}
   html body main.article .post-body{order:4;margin-top:48px}
 }
 @media (max-width:760px){html body main.article .post > *{width:100%;min-width:0}}
+
+/* 글 아래 일자·출처: 라벨 없이 두 줄. 줄 간격은 한 박자(21px)로 붙이고 색은 연한 회색 */
+html body main.article .post-foot{margin:0 0 28px;font-size:15px;line-height:21px;letter-spacing:-.05em;color:var(--ink-3)}
+html body main.article .post-foot time,html body main.article .post-foot span{display:block}
+html body main.article .post-foot span{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:760px){html body main.article .post-foot{font-size:14px;line-height:20px}}

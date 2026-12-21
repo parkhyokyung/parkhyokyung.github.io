@@ -20,21 +20,12 @@ layout: base.njk
     </figure>
     {% endif %}
 
-    <dl class="post-info">
-      <div><dt>Date</dt><dd><time datetime="{{ page.date | iso }}">{{ page.date | dot }}</time></dd></div>
-      {%- if source and source != dek %}
-      <div><dt>Published</dt><dd>{{ source }}</dd></div>
-      {%- endif %}
-      {%- if seen %}
-      <div><dt>Seen</dt><dd><time datetime="{{ seen | iso }}">{{ seen | dot }}</time></dd></div>
-      {%- endif %}
-    </dl>
-
     <div class="post-body">
       <div class="prose">
 {{ content | safe }}
       </div>
       <div class="endnote">
+        <p class="post-foot"><time datetime="{{ page.date | iso }}">{{ page.date | dot }}</time>{% if source and source != dek %}<span>{{ source }}</span>{% endif %}</p>
         {% if info %}<p class="artinfo">{{ info | nl2br | safe }}</p>{% endif %}
         <p class="endlink">{% if link %}<a class="text-btn" href="{{ link }}" target="_blank" rel="noopener">원문 보기 ↗</a>{% endif %}<button class="share-open" type="button" aria-haspopup="dialog" aria-controls="share">Share</button></p>
       </div>
