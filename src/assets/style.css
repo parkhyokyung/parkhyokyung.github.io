@@ -1279,3 +1279,9 @@ html body main.article .post .prose > :last-child{margin-bottom:0}
   html body main.article .post:not(.cover-p):not(.no-cover) .post-body{margin-top:var(--s6)}
   html body main.article .post.no-cover .post-body{grid-row:1/3;margin-top:0}
 }
+/* 두 쪽 간격 통일 (DESIGN.md 3): 왼쪽 묶음은 가운데선에서 --s6(48) 앞에서 끝난다. 세로 사진 글도 같은 값. 사진 윗선과 본문 윗선을 맞춘다 */
+@media (min-width:761px){
+  html body main.article .post.cover-p .cover{padding-right:var(--s6)!important}
+  html body main.article .post.cover-p .post-head{padding-right:var(--s6)}
+}
+@media (min-width:761px){html body main.article .post.cover-p .post-body{margin-top:56px}}
