@@ -25,6 +25,9 @@ description: 박효경이 극장에서 보고 쓴 글, 프로그램에 실은 �
         <p class="w-feat-meta">{%- set fsub = feat.data | subline %}{{ (fsub | first) if fsub.length > 1 else (fsub | join(" · ")) }}</p>
       </div>
     </a>
+    {%- if feat.data.image and feat.data.caption %}
+    <p class="photo-credit">{{ feat.data.caption | credit }}</p>
+    {%- endif %}
   </section>
 
   <div class="wsec w-filter">

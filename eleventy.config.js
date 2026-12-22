@@ -15,6 +15,7 @@ export default function (config) {
     api.getFilteredByGlob("src/writing/*.md").sort((a, b) => b.date - a.date)
   );
 
+  config.addFilter("credit", c => (String(c || "").match(/(ⓒ|사진 제공 ).*$/) || [""])[0]);
   config.addFilter("byCategory", (items, key) => items.filter((i) => i.data.category === key));
   config.addFilter("onlyCategories", (items, keys) => items.filter((i) => keys.includes(i.data.category)));
   // CV의 '글 n편, 2025–26' 같은 줄. 글을 더하면 저절로 맞춰진다

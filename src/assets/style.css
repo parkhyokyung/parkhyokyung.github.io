@@ -1319,3 +1319,9 @@ html body main.article .post .prose > :last-child{margin-bottom:0}
   html body .writing .w-feature.l .w-feat-media{margin-right:var(--s6)}
 }
 @media (min-width:761px){html body .writing .w-feature.l .w-feat-info{padding-left:0}}
+/* 목록 페이지 사진 표기 (DESIGN.md 6): 본문 캡션과 같은 11px 회색, 사진 왼쪽 선에 맞춤 */
+html body main .photo-credit{margin:var(--s2) 0 0;font-size:11px;line-height:1.4;letter-spacing:-.02em;color:var(--ink-3)}
+html body main.listing .lead > .photo-credit{grid-column:1/-1;margin:0}
+/* 격자 끝 표기는 마지막 사진 24 아래 (격자 행 간격 PC 56, 휴대폰 40을 뺀다) */
+html body main.listing .lead > p.photo-credit{margin-top:-32px}
+@media (max-width:760px){html body main.listing .lead > p.photo-credit{margin-top:-16px}}
